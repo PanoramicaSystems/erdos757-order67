@@ -1,0 +1,16 @@
+def Check67.lengths : Finset ℝ → Finset ℝ :=
+fun B => Finset.image (fun p => |p.1 - p.2|) ({p ∈ B.product B | p.1 ≠ p.2})
+def Check67.eligible : Finset ℝ → Prop :=
+fun A => A.card = 67 ∧ ∀ B ∈ Finset.powersetCard 4 A, 5 ≤ (Check67.lengths B).card
+def Check67.pairs : Finset ℝ → Finset (ℝ × ℝ) :=
+fun T => {p ∈ T.product T | p.1 ≤ p.2}
+def Check67.collisionFree : Finset ℝ → Prop :=
+fun T => (Finset.image (fun p => p.1 + p.2) (Check67.pairs T)).card = (Check67.pairs T).card
+def Check67.best : Finset ℝ → ℕ :=
+fun A => (Finset.filter Check67.collisionFree A.powerset).sup Finset.card
+def Check67.outcomes : Set ℕ :=
+{k | ∃ A, Check67.eligible A ∧ Check67.best A = k}
+def Check67.f67 : ℕ :=
+sInf Check67.outcomes
+Check67.value : Check67.f67 = 38
+'Check67.value' depends on axioms: [propext, Classical.choice, Quot.sound]

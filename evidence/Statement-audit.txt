@@ -1,0 +1,47 @@
+def Erdos757EightFifteenths.Is45 : Set ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.ncard = 4 → 11 ≤ (B - B).ncard
+def Erdos757EightFifteenths.IsSidon.{u_1} : {α : Type u_1} → [AddCommMonoid α] → Set α → Prop :=
+fun {α} [AddCommMonoid α] A =>
+  ∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A, i₁ + i₂ = j₁ + j₂ → i₁ = j₁ ∧ i₂ = j₂ ∨ i₁ = j₂ ∧ i₂ = j₁
+def Erdos757EightFifteenths.apEdges : Finset ℝ → Finset (Finset ℝ) :=
+fun F => Finset.image (fun t => {t.1, t.2.1, t.2.2}) (Erdos757EightFifteenths.apTriples F)
+def PA757.Critical67 : Finset ℝ → Prop :=
+fun F =>
+  Erdos757EightFifteenths.Is45 ↑F ∧
+    F.card = 67 ∧
+      E757.verts (Erdos757EightFifteenths.apEdges F) = F ∧
+        E757.ncomp (Erdos757EightFifteenths.apEdges F) = 1 ∧
+          (Erdos757EightFifteenths.apEdges F).card = 65 ∧
+            E757.tau (Erdos757EightFifteenths.apEdges F) = 30 ∧
+              (∀ x ∈ F,
+                  E757.deg (Erdos757EightFifteenths.apEdges F) x ≤ 4 ∧
+                    E757.tau (E757.del (Erdos757EightFifteenths.apEdges F) {x}) = 29 ∧
+                      (E757.deg (Erdos757EightFifteenths.apEdges F) x = 4 →
+                        (E757.verts (E757.del (Erdos757EightFifteenths.apEdges F) {x})).card = 66)) ∧
+                ∀ K ⊂ Erdos757EightFifteenths.apEdges F, E757.tau K ≤ 29
+def PA757.Chain.Exact : ℕ → ℕ → Prop :=
+fun n m =>
+  (∀ (F : Finset ℝ),
+      Erdos757EightFifteenths.Is45 ↑F → F.card = n → ∃ S ⊆ ↑F, Erdos757EightFifteenths.IsSidon S ∧ m ≤ S.ncard) ∧
+    PA757.Chain.Upper n m
+def PA757.Chain.Upper : ℕ → ℕ → Prop :=
+fun n m => ∃ F, Erdos757EightFifteenths.Is45 ↑F ∧ F.card = n ∧ ∀ S ⊆ ↑F, Erdos757EightFifteenths.IsSidon S → S.ncard ≤ m
+def PA757.Review.distances : Finset ℝ → Finset ℝ :=
+fun B => B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})
+def PA757.Review.fiveOnFour : Finset ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.card = 4 → 5 ≤ (PA757.Review.distances B).card
+def PA757.Review.uniqueSums : Finset ℝ → Prop :=
+fun T => ∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d
+PA757.exact67_iff : PA757.Chain.Exact 67 38 ↔ ¬∃ F, PA757.Critical67 F
+PA757.Review.no_critical67 : ¬∃ F, PA757.Critical67 F
+PA757.Review.exact67 : PA757.Chain.Exact 67 38
+PA757.Review.sidon38 : ∀ (F : Finset ℝ),
+  Erdos757EightFifteenths.Is45 ↑F → F.card = 67 → ∃ T ⊆ F, T.card = 38 ∧ Erdos757EightFifteenths.IsSidon ↑T
+PA757.Review.sharp67 : (∀ (A : Finset ℝ),
+    PA757.Review.fiveOnFour A → A.card = 67 → ∃ T ⊆ A, T.card = 38 ∧ PA757.Review.uniqueSums T) ∧
+  ∃ A, PA757.Review.fiveOnFour A ∧ A.card = 67 ∧ ∀ T ⊆ A, PA757.Review.uniqueSums T → T.card ≤ 38
+'PA757.exact67_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.no_critical67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.exact67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.sidon38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.sharp67' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+Check67.lengths
+Check67.eligible
+Check67.pairs
+Check67.collisionFree
+Check67.best
+Check67.outcomes
+Check67.f67

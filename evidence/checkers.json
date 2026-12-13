@@ -1,0 +1,119 @@
+{
+  "note": "Summaries of the two original verification runs, prior to the single comment update in Order67.lean. See REPLAY.md.",
+  "original_order67_sha256": "ab08d32c08ee35f9cbc700d2c14bdf91c18b9340fac99a8707acdadaf3f60554",
+  "published_order67_sha256": "7608adb1f40959df1ced0296407ec18db6f27392387a91654fd090d01c35a159",
+  "checks": [
+    {
+      "entry": "Statement67",
+      "targets": [
+        "PA757.exact67_iff",
+        "PA757.Review.no_critical67",
+        "PA757.Review.exact67",
+        "PA757.Review.sidon38",
+        "PA757.Review.sharp67"
+      ],
+      "started_utc": "2026-12-13T16:43:56.734013+00:00",
+      "finished_utc": "2026-12-13T20:16:28.727706+00:00",
+      "exit_code": 0,
+      "original_transcript_sha256": "29359971a1ff36d973ec00ac0270118e833616175b89659afc947cb2362bc059",
+      "export_bytes": 226453057,
+      "export_sha256": "daac35930afec307d4c83fdcafdde915525bcc207a41b31d6b32e10e3772908c",
+      "binary_sha256": {
+        "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+        "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+        "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+        "leanchecker-paranoid": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+        "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+        "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+        "con-leche": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06"
+      },
+      "accepted": [
+        {
+          "checker": "lean",
+          "exit_code": 0,
+          "wall_seconds": 1643.005
+        },
+        {
+          "checker": "nanoda",
+          "exit_code": 0,
+          "wall_seconds": 1176.397
+        },
+        {
+          "checker": "paranoid",
+          "exit_code": 0,
+          "wall_seconds": 1998.136
+        },
+        {
+          "checker": "lean4lean",
+          "exit_code": 0,
+          "wall_seconds": 2239.552
+        },
+        {
+          "checker": "con-ron",
+          "exit_code": 0,
+          "wall_seconds": 648.005
+        },
+        {
+          "checker": "con-leche",
+          "exit_code": 0,
+          "wall_seconds": 1278.105
+        }
+      ]
+    },
+    {
+      "entry": "Minimax67",
+      "targets": [
+        "Check67.value"
+      ],
+      "started_utc": "2026-12-13T17:25:39.473583+00:00",
+      "finished_utc": "2026-12-13T19:56:41.541417+00:00",
+      "exit_code": 0,
+      "original_transcript_sha256": "31271fefab3c0f63b12a421a77a2a195f0b9d66a79396b58ec27d03b19228960",
+      "export_bytes": 226624526,
+      "export_sha256": "5dcd5652884299a67eb3d5288188318982bfe948c38ee8b706f9e39bb0ca8260",
+      "binary_sha256": {
+        "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+        "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+        "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+        "leanchecker-paranoid": "806b137ac3377df48ddbe204d556fb140f7c5eb12a828422def7ea5b8b87a8e6",
+        "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+        "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+        "con-leche": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06"
+      },
+      "accepted": [
+        {
+          "checker": "lean",
+          "exit_code": 0,
+          "wall_seconds": 1708.251
+        },
+        {
+          "checker": "nanoda",
+          "exit_code": 0,
+          "wall_seconds": 1243.565
+        },
+        {
+          "checker": "paranoid",
+          "exit_code": 0,
+          "wall_seconds": 1914.818
+        },
+        {
+          "checker": "lean4lean",
+          "exit_code": 0,
+          "wall_seconds": 2172.923
+        },
+        {
+          "checker": "con-ron",
+          "exit_code": 0,
+          "wall_seconds": 616.195
+        },
+        {
+          "checker": "con-leche",
+          "exit_code": 0,
+          "wall_seconds": 1357.94
+        }
+      ]
+    }
+  ]
+}

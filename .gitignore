@@ -1,0 +1,7 @@
+/.public-tools/
+/.mathlib-cache/
+/replay-output/
+/lean/.lake/
+__pycache__/
+*.olean
+*.ilean

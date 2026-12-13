@@ -1,0 +1,9 @@
+# Sources and versions
+
+This distribution uses Lean 4.37.0-rc2 commit `97c12b4b3a30da846df0acb6ea9bedffa21428ea`, Mathlib revision `0c200c9b54fe785fbaeea52be8f47c60245788bc` and the revisions in `lake-manifest.json`. The manifest uses a local package name and otherwise follows the upstream dependency graph.
+
+The public source [aminouahchiao-lab/erdos757-eight-fifteenths](https://github.com/aminouahchiao-lab/erdos757-eight-fifteenths/tree/c7e4f6785ac09c1636f9aaa63546f5990e16d8a7) at commit `c7e4f6785ac09c1636f9aaa63546f5990e16d8a7` supplies the unmodified `Solution.lean`, SHA-256 `9f2ce82c3c28211e31692267b3abd3a8b8437265aa1e2dad52cd252d68b468ec`, plus `UPSTREAM.md` and `UPSTREAM-LICENSE`. Consult those files and the source header for credit to A. Ouahchi, C. Gilson, open-problems-lab and the Formal Conjectures Authors.
+
+The proof uses the upstream hypergraph definitions, elementary lemmas and arithmetic progression reduction. The order-67 argument uses the sparse covering inequality from our earlier 6/11 formalization. The new Lean modules use the namespace `PA757`. In particular `Arithmetic.lean` adapts the upstream argument passing from a transversal to a Sidon subset, as recorded there. See the repository README for the order-67 result and attribution.
+
+The 11-point block and the output pair in the extension construction are from the [anonymous reader's submission 7bkzb8](https://www.erdosproblemaday.com/day/757-reader-five-ninths-refereed), reviewed by Erdős Problem a Day. The order-67 construction starts with [0,1,2,5]. The companion seeds of orders 5 through 10 in `ChainSeeds.lean` come from [Ma and Tang, Lemma 5.1](https://arxiv.org/abs/2602.23282). All numerical properties needed from these examples have kernel proofs. The modular preservation argument here applies to arbitrary integer seeds satisfying `PA757.Chain.Seed`.
