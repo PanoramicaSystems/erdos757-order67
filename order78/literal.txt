@@ -1,0 +1,90 @@
+def PA757.Review.distances : Finset ℝ → Finset ℝ :=
+fun B => B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})
+def PA757.Review.fiveOnFour : Finset ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.card = 4 → 5 ≤ (distances B).card
+def PA757.Review.uniqueSums : Finset ℝ → Prop :=
+fun T => ∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d
+def Erdos757EightFifteenths.Is45 : Set ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.ncard = 4 → 11 ≤ (B - B).ncard
+def Erdos757EightFifteenths.IsSidon.{u_1} : {α : Type u_1} → [AddCommMonoid α] → Set α → Prop :=
+fun {α} [AddCommMonoid α] A =>
+  ∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A, i₁ + i₂ = j₁ + j₂ → i₁ = j₁ ∧ i₂ = j₂ ∨ i₁ = j₂ ∧ i₂ = j₁
+def PA757.Chain.Exact : ℕ → ℕ → Prop :=
+fun n m => (∀ (F : Finset ℝ), Is45 ↑F → F.card = n → ∃ S ⊆ ↑F, IsSidon S ∧ m ≤ S.ncard) ∧ Chain.Upper n m
+def PA757.Chain.Upper : ℕ → ℕ → Prop :=
+fun n m => ∃ F, Is45 ↑F ∧ F.card = n ∧ ∀ S ⊆ ↑F, IsSidon S → S.ncard ≤ m
+def PA757.Critical78 : Finset ℝ → Prop :=
+fun F =>
+  Is45 ↑F ∧
+    F.card = 78 ∧
+      verts (apEdges F) = F ∧
+        ncomp (apEdges F) = 1 ∧
+          (apEdges F).card = 76 ∧
+            tau (apEdges F) = 35 ∧
+              (∀ x ∈ F,
+                  deg (apEdges F) x ≤ 4 ∧
+                    tau (del (apEdges F) {x}) = 34 ∧
+                      (deg (apEdges F) x = 4 → (verts (del (apEdges F) {x})).card = 77)) ∧
+                ∀ K ⊂ apEdges F, tau K ≤ 34
+@return_to_67 : ∀ {K : sys}, Admissible K → Connected K → slack K ≤ 1 → Subcubic K → (verts K).card ≤ 67
+@degree_four78 : ∀ {F : Finset ℝ}, Critical78 F → ∃ x ∈ F, deg (apEdges F) x = 4
+@simultaneous78 : ∀ {F : Finset ℝ},
+  Critical78 F →
+    ∃ I,
+      FullHigh (apEdges F) I ∧
+        Subcubic (del (apEdges F) I) ∧
+          ∀ J ⊆ I,
+            J.card ≤ 19 ∧
+              (del (apEdges F) J).Nonempty ∧
+                (verts (del (apEdges F) J)).card + J.card = 78 ∧
+                  (del (apEdges F) J).card + 4 * J.card = 76 ∧
+                    tau (del (apEdges F) J) + J.card = 35 ∧
+                      slack (del (apEdges F) J) = 1 ∧
+                        isolates (apEdges F) J = ∅ ∧
+                          ∃ P ∈ comps (del (apEdges F) J),
+                            slack P = 1 ∧ ∀ Q ∈ comps (del (apEdges F) J), Q ≠ P → slack Q = 0
+@Stage78.restored : ∀ {H P : sys} {I A : Finset ℝ} {S U : Finset sys},
+  Stage78 H I P →
+    Division H I P S U →
+      A ⊆ I →
+        (∀ x ∈ A, (satellites H I P x).card = 2 ∧ satellites H I P x ⊆ S) →
+          (↑A).PairwiseDisjoint (satellites H I P) → Restored P A (extension H I P)
+no_critical78 : ¬∃ F, Critical78 F
+exact78 : Chain.Exact 78 44
+sidon44 : ∀ (F : Finset ℝ), Is45 ↑F → F.card = 78 → ∃ T ⊆ F, T.card = 44 ∧ IsSidon ↑T
+direct78 : ∀ (A : Finset ℝ),
+  (∀ B ⊆ A, B.card = 4 → 5 ≤ (B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})).card) →
+    A.card = 78 →
+      ∃ T ⊆ A, T.card = 44 ∧ ∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d
+sharp78 : (∀ (A : Finset ℝ), fiveOnFour A → A.card = 78 → ∃ T ⊆ A, T.card = 44 ∧ uniqueSums T) ∧
+  ∃ A, fiveOnFour A ∧ A.card = 78 ∧ ∀ T ⊆ A, uniqueSums T → T.card ≤ 44
+'PA757.Review.Tables.trial_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Tables.small_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Tables.no21_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.return_to_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.degree_four78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.simultaneous78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.initial78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.tight_through78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.pcard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.after_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.tools_of_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.Stage78.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.no_critical78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.exact78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.sidon44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.sharp78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PA757.Review.direct78' depends on axioms: [propext, Classical.choice, Quot.sound]
+bothBounds : (∀ (A : Finset ℝ),
+    (∀ B ⊆ A, B.card = 4 → 5 ≤ (B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})).card) →
+      A.card = 78 →
+        ∃ T ⊆ A, T.card = 44 ∧ ∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d) ∧
+  ∃ A,
+    (∀ B ⊆ A, B.card = 4 → 5 ≤ (B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})).card) ∧
+      A.card = 78 ∧
+        ∀ T ⊆ A, (∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d) → T.card ≤ 44
+'IndependentOrder78.bothBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

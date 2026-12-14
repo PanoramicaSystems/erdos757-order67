@@ -7,7 +7,7 @@ Take 67 distinct real numbers. Suppose every four of them determine at least fiv
 
 Write *f(N)* for the minimum, over all eligible sets of size *N*, of the size of a largest such selection (a Sidon subset). We prove **f(67) = 38**. This settles one finite case of [Erdős problem 757](https://www.erdosproblems.com/757). The optimal universal density remains a separate question.
 
-**Companion result.** At 78 points the sharp guarantee is 44. See the [order-78 theorem, proof and separate replay instructions](order78/README.md) and the [provisional preprint](order78/Order78.pdf). A fresh Lean replay of the 78-point result is pending.
+**Companion result.** At 78 points the sharp guarantee is 44. See the [order-78 theorem, proof and separate replay instructions](order78/README.md) and the [version 2 preprint](order78/Order78.pdf). A fresh project build and Lean kernel replay passed on 14 December 2026. See the [verification note](order78/VERIFICATION.md).
 
 ## Why 38 matters
 

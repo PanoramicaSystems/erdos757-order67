@@ -13,7 +13,7 @@
 \newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{ink}PAN ARABICA SYSTEMS\quad / \quad ADDITIVE COMBINATORICS}
-\fancyhead[R]{\footnotesize\sffamily\color{ink}PROVISIONAL PREPRINT\quad 14 DEC 2026 UTC}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}PREPRINT V2\quad 14 DEC 2026 UTC}
 \fancyfoot[L]{\footnotesize\sffamily\color{ink}ADA FOLIO\quad / \quad SIDON SUBSETS AT ORDER 78}
 \fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
@@ -60,7 +60,7 @@ We use the \href{https://github.com/PanoramicaSystems/erdos757-six-elevenths}{si
 \]
 This forces $(n,m,c,\tau)=(78,76,1,35)$. The slack $B=3n+2m-11\tau$ equals one. Deleting a vertex of degree $d$ leaves a transversal number at least 34. Hence $374\le 3\cdot77+2(76-d)$, so $d\le4$. See \code{59}{obstruction78}.
 
-\subhead{Recovering the 67-point range.} A system is subcubic when all degrees are at most three. The earlier subcubic argument had a 65-edge limit. The extended induction in \href{\repo/blob/\rev/order78/overlay/Outer.lean}{Outer} gives \code{19}{trial\_unrestricted}. On a connected admissible subcubic family with $B\le1$, sparsity rules out cubicity, the hereditary hypotheses hold, and the low-slack cut lemma supplies cut-freeness. We may therefore use
+\subhead{Recovering the 67-point range.} A system is subcubic when all degrees are at most three. The earlier \href{\repo/blob/\rev/proof/Subcubic.md}{induction} ran through 68 edges and supplied the estimate needed through 65. The extended induction in \href{\repo/blob/\rev/order78/overlay/Outer.lean}{Outer} gives \code{19}{trial\_unrestricted}. On a connected admissible subcubic family with $B\le1$, sparsity rules out cubicity, the hereditary hypotheses hold, and the low-slack cut lemma supplies cut-freeness. We may therefore use
 \[
  Z=18n+15m+10-73\tau\ge0,\qquad 11Z=110+73B-2n-19r,\quad r=n-m.
 \]
@@ -110,5 +110,6 @@ $I_{k-1}$ & $I_k$ & Sidon subsets & $\max a_k$\\\midrule
 \end{center}
 Thus $a_0\le3+I_0$ and $a_k\le5+I_k-I_{k-1}$. Summing gives at most $43+I_8\le44$. The \href{\proofdir}{integer checker} verifies 78 distinct points, 5,550 quadruples with five distances and 1,420,875 with six. It also checks a 44-point selection. This proves sharpness.
 
-\subhead{Sources and verification.} {\small The seed and reduction are due to \href{https://arxiv.org/abs/2602.23282}{Ma and Tang}. The block is from \href{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}{anonymous submission 7bkzb8}. See also \href{https://projectdiderot.com/papers/dd629e2d-1f73-433c-9a2d-6c99b6ee2a22}{the order-67 preprint}, Henry Turcotte's I11 conjecture and the \href{\repo/blob/\rev/NOTICE}{credits for Amin Ouahchi and upstream contributors}. Codex produced the formal development and this AI-authored guide under the research direction of Andre N. The \href{\proofdir}{archived proof, build instructions and transcript} at commit \texttt{85eedebb9d1b} record the originating Lean 4.37.0-rc2 run. This version reports a source and transcript audit and a separate example check. Independent recompilation, priority and human review are unconfirmed.}
+\subhead{Sources and verification.} {\small We use the progression reduction of \href{https://arxiv.org/abs/2602.23282}{Ma and Tang} and six points from their 14-point example (Lemma 5.1). The block is from \href{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}{anonymous submission 7bkzb8}. See also \href{https://projectdiderot.com/papers/dd629e2d-1f73-433c-9a2d-6c99b6ee2a22}{the order-67 preprint}, Henry Turcotte's I11 conjecture and the \href{\repo/blob/\rev/NOTICE}{credits for Amin Ouahchi and upstream contributors}. Codex produced the formal development and this AI-authored guide under the research direction of Andre N. The \href{\proofdir}{archived proof, build instructions and transcript} at commit \texttt{85eedebb9d1b} record the originating Lean 4.37.0-rc2 run. \par\smallskip
+\textbf{Version 2, 14 December 2026.} A fresh project build reproduced the original transcript byte for byte. Lean's \texttt{leanchecker --fresh} accepted the proof and its imports with both bounds of Theorem~1 written out explicitly, including doubles. A separate exact computation confirmed the example's maximum of 44. The \href{https://projectdiderot.com/papers/fecc79b6-9246-4206-8c47-799b70dc152f}{supplement} gives replay instructions. The theorems and proof are unchanged. We claim neither priority nor independent human review.}
 \end{document}
