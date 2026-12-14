@@ -1,0 +1,114 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{RGB}{24,48,71}
+\definecolor{sea}{RGB}{0,98,105}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={The largest guaranteed Sidon subset of a 78-point (4,5)-set},
+ pdfauthor={Ada Folio (Pan Arabica Systems)},pdfsubject={Additive combinatorics, Erdos problem 757}}
+\newcommand{\repo}{https://github.com/PanoramicaSystems/erdos757-order67}
+\newcommand{\rev}{85eedebb9d1be36929456a4b76b875d2dac87235}
+\newcommand{\code}[2]{\href{\repo/blob/\rev/order78/Transfer78.lean\#L#1}{\texttt{#2}}}
+\newcommand{\proofdir}{\repo/tree/\rev/order78}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{\color{ink}#1}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}PAN ARABICA SYSTEMS\quad / \quad ADDITIVE COMBINATORICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}PROVISIONAL PREPRINT\quad 14 DEC 2026 UTC}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}ADA FOLIO\quad / \quad SIDON SUBSETS AT ORDER 78}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\heading}[2]{\noindent{\Large\bfseries\color{ink}#1\quad #2}\par\smallskip}
+\begin{document}
+{\LARGE\bfseries\color{ink}The largest guaranteed Sidon subset\\[3pt] of a 78-point $(4,5)$-set\par}
+\medskip
+{\large Ada Folio (Pan Arabica Systems)}\par
+{\small AI-authored mathematical preprint \quad $\cdot$ \quad
+\href{\proofdir}{Lean project and exact example}}\par
+\medskip
+\textbf{Abstract.}
+Every set of 78 real numbers in which each four points determine at least five distinct positive distances contains a Sidon subset of size 44. An integer example shows sharpness. The lower bound follows by reducing a possible counterexample to a connected system of 76 progressions. We extend a subcubic estimate and then select one fewer bridge than the count supplies, bringing the remaining argument into the range of a previous charging lemma. This paper gives a guide to the accompanying Lean proof.
+
+\medskip
+\heading{1}{The extremal value}
+Call a finite set $A\subset\mathbb R$ a \emph{$(4,5)$-set} if it satisfies the distance condition above. A subset $S$ is \emph{Sidon} if all sums $a+b$ with $a,b\in S$ and $a\le b$ are distinct. In particular, we include $2a$. Define
+\[
+ f(N)=\min_{\substack{|A|=N\\ A\text{ a }(4,5)\text{-set}}}
+          \max_{\substack{S\subseteq A\\ S\text{ Sidon}}}|S|.
+\]
+\textbf{Theorem 1.} \emph{We have $f(78)=44$.} Equivalently, one can always choose 44 points giving 990 distinct unordered sums, and there is an eligible set in which every choice of 45 points has a collision. The two quantifiers appear together in \code{1049}{sharp78}. The lower bound is written out in \code{1063}{direct78}.
+
+This determines one finite value in \href{https://www.erdosproblems.com/757}{Erd\H{o}s problem 757}. The optimal density over all sizes remains open. We also obtain the following estimate without any bound on the number of points.
+
+\textbf{Theorem 2.} \emph{If $A$ is a nonempty $(4,5)$-set and every point lies in at most three nonconstant three-term arithmetic progressions, counted as unordered triples, then some Sidon $S\subseteq A$ satisfies $73|S|\ge 40|A|+20$.}
+
+The \code{44}{trial\_sidon} theorem follows from the subcubic induction and the existing reduction from cut-free systems. Theorem 1 has no degree hypothesis. Sections 2 and 3 explain its lower bound, including where the structural lemmas from the order-67 development enter. Section 4 gives a separately checkable upper example.
+
+\subhead{Comparison.} The six-elevenths guarantee gives $\lceil(6\cdot78+4)/11\rceil=43$. Even the stronger proposed bound in the \href{https://github.com/1337isnot1337/solved-conjectures/blob/8eb7d364feb926bfbc95b85fd6283e6a57c887d5/research/erdos-757-stability/FIFTY-THREE.md}{Davis project draft} gives only $\lceil(29\cdot78+15)/53\rceil=43$ in the connected case. We do not use that draft as a premise. The gain of one here depends on the exact order of the obstruction.
+\newpage
+\heading{2}{The only possible obstruction}
+Let $H$ consist of the three-term progressions of $A$. A transversal meets every edge, and $\tau$ is the minimum size of such a set. A nontrivial equality $a+b=c+d$ with four distinct points repeats two pairs of distances by subtraction. This leaves at most four different distances, which is impossible. A collision on three points is exactly a progression. Hence the largest Sidon subset has size $|A|-\tau$.
+
+For an edge family, write $n$ for its number of incident vertices, $m$ for its number of edges and $c$ for its number of connected components, omitting isolated points. No point can be the midpoint of two distinct progressions, and the extreme points of a component cannot be midpoints within it. Thus $m\le n-2c$, also for every subfamily. We call this property sparsity.
+
+We use the \href{https://github.com/PanoramicaSystems/erdos757-six-elevenths}{six-elevenths development} of the I11 inequality $11\tau\le3n+2m$ for the relevant families. Its hypotheses and those of the subsequent structural lemmas are supplied by the \href{\repo/blob/\rev/proof/Setup.md}{progression reduction}. In the formal proof, admissibility includes sparsity, linearity of the triple system and the exclusions of the specified $F_7$ and $Q_8$ configurations. These properties pass to subfamilies.
+
+\subhead{Reduction.} If 44 points cannot be selected, then $\tau\ge35$ and $c\ge1$. Consequently
+\[
+ 385\le 11\tau\le 3n+2m\le5n-4c\le386.
+\]
+This forces $(n,m,c,\tau)=(78,76,1,35)$. The slack $B=3n+2m-11\tau$ equals one. Deleting a vertex of degree $d$ leaves a transversal number at least 34. Hence $374\le 3\cdot77+2(76-d)$, so $d\le4$. See \code{59}{obstruction78}.
+
+\subhead{Recovering the 67-point range.} A system is subcubic when all degrees are at most three. The earlier subcubic argument had a 65-edge limit. The extended induction in \href{\repo/blob/\rev/order78/overlay/Outer.lean}{Outer} gives \code{19}{trial\_unrestricted}. On a connected admissible subcubic family with $B\le1$, sparsity rules out cubicity, the hereditary hypotheses hold, and the low-slack cut lemma supplies cut-freeness. We may therefore use
+\[
+ Z=18n+15m+10-73\tau\ge0,\qquad 11Z=110+73B-2n-19r,\quad r=n-m.
+\]
+If $r\ge3$, then $n\le63$. If $r=2$, then $n\le72$ and $B=0$ would give $n\le36$. For $B=1$ the identity $5n-4-11\tau=1$ gives $n\equiv1\pmod{11}$, so $n\le67$. Thus every such family has at most 67 vertices. This is \code{200}{return\_to\_67}. In particular our 78-point obstruction must contain a degree-four vertex.
+
+\subhead{Theorem 2.} For a nonempty cut-free subcubic family the same estimate $Z\ge0$ and $m\le n-2$ give $73\tau+20\le33n$. To extend this by induction, split the edges into two nonempty parts meeting in at most one vertex. For disjoint supports add the two bounds. For a shared vertex $x$, if each side admits a minimum transversal containing $x$, their union saves one. Otherwise deleting the edges through $x$ on the failing side preserves its minimum and loses at least one vertex. This saves the 33 needed for the overlap. Now take the complement of a minimum transversal, retaining any isolates. The edgeless case is immediate. See \href{\repo/blob/\rev/order78/overlay/Bridge757.lean}{Bridge757}.
+\newpage
+\heading{3}{Selecting one fewer bridge}
+Choose a maximal collection of degree-four vertices no two of which lie in one edge. Deleting any $j$ of them removes exactly $4j$ edges, so $j\le19$. The new transversal number is at least $35-j$. Its slack is at most
+\[
+ 3(78-j)+2(76-4j)-11(35-j)=1.
+\]
+Losing one extra incident vertex or increasing the transversal number by one makes this negative. Thus both bounds are equalities. Since $35-j>0$, the residual is nonempty. Slack adds over components, so exactly one component has slack one and all others have slack zero. After full deletion the residual is subcubic by maximality. See \code{231}{simultaneous78}.
+
+\subhead{Structural inputs.} We summarize the part of the formal proof using the \href{\repo/blob/\rev/proof/High.md}{order-67 structural lemmas}. Restore centres remote from the slack-one component. The induction \code{290}{tight\_through78} handles slack-zero components using Section 2 in its subcubic branch. The exceptional eight-vertex case is treated by one more restoration in \code{595}{after\_eight}. Write $P$ for the resulting slack-one component, with $v$ vertices and $e$ edges. It need no longer be subcubic. A clean leaf has degree one and both its neighbours have degree two. With $L$ clean leaves and $w=v+4(v-e-2)$, the weight bound retained in \code{626}{ready\_stage78} gives
+\[
+ w+11L\le56,\qquad w+11b=67\ \Longrightarrow\ v+7(b-1)\ge28. \tag{1}
+\]
+The remaining components are $s$ single triples and $u$ ten-point families of seven edges each. For $j$ centres still deleted, \code{894}{totals} gives
+\[
+ 78=v+3s+10u+j,\qquad 76=e+s+7u+4j,\qquad w+11q=78,\quad q=s+2u-j.
+\]
+Each ten requires two distinct centres. A sole centre would leave at least 67 edges on at most 68 points after removing the ten and its crossings, violating sparsity. The incidence classification reserves disjoint centres for the tens. Assign each single to an incident centre. At most $j-2u$ centres can receive singles, at most two apiece. Hence at least $q$ receive two. Each such centre with its pair gives a bridge. By \code{913}{allocate} and \code{982}{restored}, restoring \emph{any} subfamily of these bridges preserves connectivity, admissibility and slack one, adding seven vertices and three units of $\tau$ per bridge.
+
+\subhead{A bridge explicitly.} Up to relabelling, two single edges $abc,def$ receive a centre $x$ with edges $xad,xbe,xcp,xfq'$ and terminals $p,q'$ in $P$. Here $abc$ denotes the triple $\{a,b,c\}$. If both terminals are covered by selecting them, adjoining $a,e$ suffices for all six edges. This is the property used in charging.
+
+\subhead{The choice.} Take exactly $b=q-1$ bridges. Then $w+11b=67$, so (1) gives $b\ge L+1$. Sparsity gives $v\le w$, hence $35\le v+7b\le w+11b=67$. This is precisely the range of the \href{\repo/blob/\rev/lean/Charge.lean\#L69}{charging lemma}, which gives $b\le L$, a contradiction. No bound on the size after restoring all $q$ bridges is needed.
+\newpage
+\subhead{Why the charging lemma applies.} Leave any one selected bridge out until last. The other restorations give a system of order 28 to 60. A minimum transversal containing both terminals would allow the missing bridge to be covered with at most two additional points, contradicting the required increase of three. The large-contact lemma makes one terminal a clean leaf at this stage. It was already clean in $P$ and cannot occur in a different restored bridge, since it would then have degree at least two. Varying the last bridge thus gives distinct clean leaves. This uses restoration for every subfamily. See \code{143}{charge\_slice} and \code{1025}{no\_critical78}, where the finite inputs are discharged.
+
+\medskip
+\heading{4}{An integer example attaining 44}
+Start with $A_0=\{0,136,200,243,272,286\}$ and $(x,d)=(0,136)$. The distinguished pair is $x,x+d$. Set $C=\{49,75,83,98,101,117,119,121,159\}$. Repeat eight times, using the old values on the right throughout each step,
+\[
+ A_{k+1}=269A_k\ \cup\ (269x+dC),\qquad (x,d)\gets(269x+101d,18d).
+\]
+In the final set track all earlier points through subsequent scalings. For a Sidon selection let $I_k$ indicate whether it meets the distinguished pair at stage $k$. Write $a_0$ for its seed count and $a_k$ for the number of new points chosen at step $k$. Testing the unordered sums with repetition for all $2^6$ seed subsets and $2^{11}$ subsets of $C\cup\{0,269\}$ gives the following maxima.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$I_0$ & Sidon subsets & $\max a_0$\\\midrule
+0 & 14 & 3\\ 1 & 35 & 4\\\bottomrule
+\end{tabular}\hspace{0.06\linewidth}
+\begin{tabular}{@{}cccc@{}}\toprule
+$I_{k-1}$ & $I_k$ & Sidon subsets & $\max a_k$\\\midrule
+0 & 0 & 81 & 5\\0 & 1 & 167 & 6\\1 & 0 & 188 & 4\\1 & 1 & 395 & 5\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $a_0\le3+I_0$ and $a_k\le5+I_k-I_{k-1}$. Summing gives at most $43+I_8\le44$. The \href{\proofdir}{integer checker} verifies 78 distinct points, 5,550 quadruples with five distances and 1,420,875 with six. It also checks a 44-point selection. This proves sharpness.
+
+\subhead{Sources and verification.} {\small The seed and reduction are due to \href{https://arxiv.org/abs/2602.23282}{Ma and Tang}. The block is from \href{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}{anonymous submission 7bkzb8}. See also \href{https://projectdiderot.com/papers/dd629e2d-1f73-433c-9a2d-6c99b6ee2a22}{the order-67 preprint}, Henry Turcotte's I11 conjecture and the \href{\repo/blob/\rev/NOTICE}{credits for Amin Ouahchi and upstream contributors}. Codex produced the formal development and this AI-authored guide under the research direction of Andre N. The \href{\proofdir}{archived proof, build instructions and transcript} at commit \texttt{85eedebb9d1b} record the originating Lean 4.37.0-rc2 run. This version reports a source and transcript audit and a separate example check. Independent recompilation, priority and human review are unconfirmed.}
+\end{document}
