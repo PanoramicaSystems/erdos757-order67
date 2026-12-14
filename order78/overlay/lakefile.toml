@@ -1,0 +1,1252 @@
+name = "pan_arabica_757"
+defaultTargets = ["Minimax67"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "FiveDistances"
+
+[[lean_lib]]
+name = "ListCheck"
+
+[[lean_lib]]
+name = "SidonBlocks"
+
+[[lean_lib]]
+name = "ChainAPI"
+
+[[lean_lib]]
+name = "ChainMods"
+
+[[lean_lib]]
+name = "ChainGood"
+
+[[lean_lib]]
+name = "ChainStep"
+
+[[lean_lib]]
+name = "ChainSeeds"
+
+[[lean_lib]]
+name = "CutModels"
+
+[[lean_lib]]
+name = "SparseReduction"
+
+[[lean_lib]]
+name = "AnchorAPI"
+
+[[lean_lib]]
+name = "Bridge757"
+
+[[lean_lib]]
+name = "AnchorSums"
+
+[[lean_lib]]
+name = "Hall"
+
+[[lean_lib]]
+name = "HallReserve"
+
+[[lean_lib]]
+name = "Demands"
+
+[[lean_lib]]
+name = "Marking"
+
+[[lean_lib]]
+name = "Removal"
+
+[[lean_lib]]
+name = "LowAPI"
+
+[[lean_lib]]
+name = "FreshEdge"
+
+[[lean_lib]]
+name = "TwoEdge"
+
+[[lean_lib]]
+name = "LinkDemands"
+
+[[lean_lib]]
+name = "PieceCaps"
+
+[[lean_lib]]
+name = "Capacity"
+
+[[lean_lib]]
+name = "CapacitySplit"
+
+[[lean_lib]]
+name = "CutParts"
+
+[[lean_lib]]
+name = "CutMarks"
+
+[[lean_lib]]
+name = "SplitJoin"
+
+[[lean_lib]]
+name = "Inactive"
+
+[[lean_lib]]
+name = "Splitting"
+
+[[lean_lib]]
+name = "CapacityBridge"
+
+[[lean_lib]]
+name = "Deletion"
+
+[[lean_lib]]
+name = "LeafFacts"
+
+[[lean_lib]]
+name = "MarkedComponents"
+
+[[lean_lib]]
+name = "LowPred"
+
+[[lean_lib]]
+name = "CrossAPI"
+
+[[lean_lib]]
+name = "CrossAux"
+
+[[lean_lib]]
+name = "CrossOrder"
+
+[[lean_lib]]
+name = "LinkObstruction"
+
+[[lean_lib]]
+name = "LinkLift"
+
+[[lean_lib]]
+name = "Crossed"
+
+[[lean_lib]]
+name = "LowCorners"
+
+[[lean_lib]]
+name = "Rank"
+
+[[lean_lib]]
+name = "JoinOccupancy"
+
+[[lean_lib]]
+name = "InheritRank"
+
+[[lean_lib]]
+name = "InheritHome"
+
+[[lean_lib]]
+name = "Inheritance"
+
+[[lean_lib]]
+name = "LowSquare"
+
+[[lean_lib]]
+name = "LowCubic"
+
+[[lean_lib]]
+name = "Low"
+
+[[lean_lib]]
+name = "Expensive"
+
+[[lean_lib]]
+name = "ColdCore"
+
+[[lean_lib]]
+name = "CornerCut"
+
+[[lean_lib]]
+name = "ColdDrop"
+
+[[lean_lib]]
+name = "ProperHall"
+
+[[lean_lib]]
+name = "ColdOne"
+
+[[lean_lib]]
+name = "AnchorHome"
+
+[[lean_lib]]
+name = "ColdSides"
+
+[[lean_lib]]
+name = "ColdInternal"
+
+[[lean_lib]]
+name = "ColdCross"
+
+[[lean_lib]]
+name = "ColdF7"
+
+[[lean_lib]]
+name = "ColdSpokes"
+
+[[lean_lib]]
+name = "ColdLeaves"
+
+[[lean_lib]]
+name = "ColdStar"
+
+[[lean_lib]]
+name = "Zero"
+
+[[lean_lib]]
+name = "TripleAPI"
+
+[[lean_lib]]
+name = "ArrowAPI"
+
+[[lean_lib]]
+name = "TripleMerge"
+
+[[lean_lib]]
+name = "CubicAPI"
+
+[[lean_lib]]
+name = "CycleAPI"
+
+[[lean_lib]]
+name = "OppositeLeaf"
+
+[[lean_lib]]
+name = "OppositeCorner"
+
+[[lean_lib]]
+name = "TripleEdge"
+
+[[lean_lib]]
+name = "TripleFork"
+
+[[lean_lib]]
+name = "ArrowPath"
+
+[[lean_lib]]
+name = "ArrowBudget"
+
+[[lean_lib]]
+name = "ArrowRows"
+
+[[lean_lib]]
+name = "ArrowSeven"
+
+[[lean_lib]]
+name = "Arrows"
+
+[[lean_lib]]
+name = "Triple"
+
+[[lean_lib]]
+name = "CubicHall"
+
+[[lean_lib]]
+name = "ThreeAssign"
+
+[[lean_lib]]
+name = "ThreePieces"
+
+[[lean_lib]]
+name = "CubicLinks"
+
+[[lean_lib]]
+name = "RestoreLinks"
+
+[[lean_lib]]
+name = "CubicCut"
+
+[[lean_lib]]
+name = "CubicDual"
+
+[[lean_lib]]
+name = "DoubleFork"
+
+[[lean_lib]]
+name = "CubicOneTwo"
+
+[[lean_lib]]
+name = "CubicThree"
+
+[[lean_lib]]
+name = "CubicDeletion"
+
+[[lean_lib]]
+name = "OppositeWing"
+
+[[lean_lib]]
+name = "OppositeChoice"
+
+[[lean_lib]]
+name = "Opposite"
+
+[[lean_lib]]
+name = "AtMostCore"
+
+[[lean_lib]]
+name = "AtMostFrame"
+
+[[lean_lib]]
+name = "AtMostInsert"
+
+[[lean_lib]]
+name = "AtMostBridge"
+
+[[lean_lib]]
+name = "AtMostEnds"
+
+[[lean_lib]]
+name = "AtMost"
+
+[[lean_lib]]
+name = "FourGraph"
+
+[[lean_lib]]
+name = "FourModel"
+
+[[lean_lib]]
+name = "FourCycle"
+
+[[lean_lib]]
+name = "FourStar"
+
+[[lean_lib]]
+name = "FourMarks"
+
+[[lean_lib]]
+name = "FourPins"
+
+[[lean_lib]]
+name = "FourCost"
+
+[[lean_lib]]
+name = "FourRows"
+
+[[lean_lib]]
+name = "FourSupport"
+
+[[lean_lib]]
+name = "FourReplace"
+
+[[lean_lib]]
+name = "FourSplit"
+
+[[lean_lib]]
+name = "FourParts"
+
+[[lean_lib]]
+name = "FourPair"
+
+[[lean_lib]]
+name = "CycleBasic"
+
+[[lean_lib]]
+name = "CubicExists"
+
+[[lean_lib]]
+name = "FourCandidate"
+
+[[lean_lib]]
+name = "FourTerminal"
+
+[[lean_lib]]
+name = "FourNo222"
+
+[[lean_lib]]
+name = "CycleArc"
+
+[[lean_lib]]
+name = "CycleGraph"
+
+[[lean_lib]]
+name = "CycleWing"
+
+[[lean_lib]]
+name = "CycleRoom"
+
+[[lean_lib]]
+name = "CycleTerminals"
+
+[[lean_lib]]
+name = "CycleBudget"
+
+[[lean_lib]]
+name = "CycleComponent"
+
+[[lean_lib]]
+name = "CycleParity"
+
+[[lean_lib]]
+name = "CycleLink"
+
+[[lean_lib]]
+name = "CycleJoin"
+
+[[lean_lib]]
+name = "CycleLoss"
+
+[[lean_lib]]
+name = "CycleForced"
+
+[[lean_lib]]
+name = "CycleSquare"
+
+[[lean_lib]]
+name = "CycleSix"
+
+[[lean_lib]]
+name = "CycleClosed"
+
+[[lean_lib]]
+name = "CycleCover"
+
+[[lean_lib]]
+name = "CycleCount"
+
+[[lean_lib]]
+name = "CycleEnd"
+
+[[lean_lib]]
+name = "Arithmetic"
+
+[[lean_lib]]
+name = "ArithmeticPlus"
+
+[[lean_lib]]
+name = "Formal757"
+
+[[lean_lib]]
+name = "ChainUpper"
+
+[[lean_lib]]
+name = "Order67"
+
+[[lean_lib]]
+name = "Q8"
+
+[[lean_lib]]
+name = "Simultaneous"
+
+[[lean_lib]]
+name = "Contacts"
+
+[[lean_lib]]
+name = "Fresh"
+
+[[lean_lib]]
+name = "Incidence"
+
+[[lean_lib]]
+name = "Numerics"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Large"
+
+[[lean_lib]]
+name = "Base67"
+
+[[lean_lib]]
+name = "Demand"
+
+[[lean_lib]]
+name = "LinkAPI"
+
+[[lean_lib]]
+name = "Three"
+
+[[lean_lib]]
+name = "Cross4"
+
+[[lean_lib]]
+name = "Duo"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
+name = "Tight"
+
+[[lean_lib]]
+name = "Stage"
+
+[[lean_lib]]
+name = "Merge"
+
+[[lean_lib]]
+name = "Eight"
+
+[[lean_lib]]
+name = "Next"
+
+[[lean_lib]]
+name = "Satellite"
+
+[[lean_lib]]
+name = "Bridges"
+
+[[lean_lib]]
+name = "Counting"
+
+[[lean_lib]]
+name = "Conclude"
+
+[[lean_lib]]
+name = "Pack"
+
+[[lean_lib]]
+name = "MarkCost"
+
+[[lean_lib]]
+name = "Split"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Reserve"
+
+[[lean_lib]]
+name = "HallCost"
+
+[[lean_lib]]
+name = "Pairs"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "Five"
+
+[[lean_lib]]
+name = "Narrow"
+
+[[lean_lib]]
+name = "Partial"
+
+[[lean_lib]]
+name = "HomeCost"
+
+[[lean_lib]]
+name = "HomeJoin"
+
+[[lean_lib]]
+name = "Persist"
+
+[[lean_lib]]
+name = "SeenAll"
+
+[[lean_lib]]
+name = "BadTwo"
+
+[[lean_lib]]
+name = "Triangle"
+
+[[lean_lib]]
+name = "NewPins"
+
+[[lean_lib]]
+name = "AddCold"
+
+[[lean_lib]]
+name = "BlockCost"
+
+[[lean_lib]]
+name = "Change"
+
+[[lean_lib]]
+name = "Collapse"
+
+[[lean_lib]]
+name = "Halves"
+
+[[lean_lib]]
+name = "OnSides"
+
+[[lean_lib]]
+name = "Shifted"
+
+[[lean_lib]]
+name = "FixedCost"
+
+[[lean_lib]]
+name = "ReplaceCost"
+
+[[lean_lib]]
+name = "Trim"
+
+[[lean_lib]]
+name = "SupportStep"
+
+[[lean_lib]]
+name = "OldStar"
+
+[[lean_lib]]
+name = "Aim"
+
+[[lean_lib]]
+name = "Through"
+
+[[lean_lib]]
+name = "Strip"
+
+[[lean_lib]]
+name = "Trio"
+
+[[lean_lib]]
+name = "TriSide"
+
+[[lean_lib]]
+name = "TriCross"
+
+[[lean_lib]]
+name = "TriCount"
+
+[[lean_lib]]
+name = "TriLarge"
+
+[[lean_lib]]
+name = "AvoidFork"
+
+[[lean_lib]]
+name = "Primary"
+
+[[lean_lib]]
+name = "FiveReq"
+
+[[lean_lib]]
+name = "FiveSides"
+
+[[lean_lib]]
+name = "FiveBoth"
+
+[[lean_lib]]
+name = "LinkTotals"
+
+[[lean_lib]]
+name = "LowCases"
+
+[[lean_lib]]
+name = "LowRows"
+
+[[lean_lib]]
+name = "LowMoves"
+
+[[lean_lib]]
+name = "LowTable"
+
+[[lean_lib]]
+name = "Neighbour"
+
+[[lean_lib]]
+name = "MidFork"
+
+[[lean_lib]]
+name = "Outside"
+
+[[lean_lib]]
+name = "FourPairs"
+
+[[lean_lib]]
+name = "MidTwo"
+
+[[lean_lib]]
+name = "MidCorner"
+
+[[lean_lib]]
+name = "MidLeaf"
+
+[[lean_lib]]
+name = "Medium"
+
+[[lean_lib]]
+name = "Guard21"
+
+[[lean_lib]]
+name = "Outer"
+
+[[lean_lib]]
+name = "First"
+
+[[lean_lib]]
+name = "Descend"
+
+[[lean_lib]]
+name = "Boundary"
+
+[[lean_lib]]
+name = "TwoBorder"
+
+[[lean_lib]]
+name = "TwoCold"
+
+[[lean_lib]]
+name = "Attach"
+
+[[lean_lib]]
+name = "BorderTwoEnd"
+
+[[lean_lib]]
+name = "ThreeBorder"
+
+[[lean_lib]]
+name = "Cheap"
+
+[[lean_lib]]
+name = "ThreeChoices"
+
+[[lean_lib]]
+name = "PickCost"
+
+[[lean_lib]]
+name = "PickSplit"
+
+[[lean_lib]]
+name = "BorderThreeEnd"
+
+[[lean_lib]]
+name = "AfterOne"
+
+[[lean_lib]]
+name = "CubicView"
+
+[[lean_lib]]
+name = "CubicSize"
+
+[[lean_lib]]
+name = "Majority"
+
+[[lean_lib]]
+name = "TwoViews"
+
+[[lean_lib]]
+name = "JoinHeavy"
+
+[[lean_lib]]
+name = "JoinTwo"
+
+[[lean_lib]]
+name = "JoinOne"
+
+[[lean_lib]]
+name = "JoinedSmall"
+
+[[lean_lib]]
+name = "JoinPair"
+
+[[lean_lib]]
+name = "Island"
+
+[[lean_lib]]
+name = "IslandGrow"
+
+[[lean_lib]]
+name = "IslandMove"
+
+[[lean_lib]]
+name = "IslandTriangle"
+
+[[lean_lib]]
+name = "IslandLeaves"
+
+[[lean_lib]]
+name = "IslandIdentify"
+
+[[lean_lib]]
+name = "IslandPath"
+
+[[lean_lib]]
+name = "IslandEnd"
+
+[[lean_lib]]
+name = "SideWing"
+
+[[lean_lib]]
+name = "WingChoices"
+
+[[lean_lib]]
+name = "WingEnd"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "SecondDrop"
+
+[[lean_lib]]
+name = "Across"
+
+[[lean_lib]]
+name = "AtomCost"
+
+[[lean_lib]]
+name = "DualFirm"
+
+[[lean_lib]]
+name = "Spread"
+
+[[lean_lib]]
+name = "Stems"
+
+[[lean_lib]]
+name = "ThreeCubic"
+
+[[lean_lib]]
+name = "Abstain"
+
+[[lean_lib]]
+name = "AvoidCover"
+
+[[lean_lib]]
+name = "CutAdded"
+
+[[lean_lib]]
+name = "Push"
+
+[[lean_lib]]
+name = "ThroughLeaf"
+
+[[lean_lib]]
+name = "NoThird"
+
+[[lean_lib]]
+name = "Plain"
+
+[[lean_lib]]
+name = "Ground"
+
+[[lean_lib]]
+name = "PlainOrder"
+
+[[lean_lib]]
+name = "MovedFour"
+
+[[lean_lib]]
+name = "MissingLeaf"
+
+[[lean_lib]]
+name = "BothFirm"
+
+[[lean_lib]]
+name = "FirmLeaf"
+
+[[lean_lib]]
+name = "NoPlain"
+
+[[lean_lib]]
+name = "Rings"
+
+[[lean_lib]]
+name = "ArcGraph"
+
+[[lean_lib]]
+name = "ArcSquare"
+
+[[lean_lib]]
+name = "ArcClose"
+
+[[lean_lib]]
+name = "ArcWing"
+
+[[lean_lib]]
+name = "ArcRoom"
+
+[[lean_lib]]
+name = "ArcMarks"
+
+[[lean_lib]]
+name = "ArcLoss"
+
+[[lean_lib]]
+name = "ArcPrice"
+
+[[lean_lib]]
+name = "ArcParity"
+
+[[lean_lib]]
+name = "ArcLink"
+
+[[lean_lib]]
+name = "ArcJoin"
+
+[[lean_lib]]
+name = "ArcRest"
+
+[[lean_lib]]
+name = "RestPrice"
+
+[[lean_lib]]
+name = "TwoLive"
+
+[[lean_lib]]
+name = "ExtraMarks"
+
+[[lean_lib]]
+name = "SpareCost"
+
+[[lean_lib]]
+name = "SpareLeaf"
+
+[[lean_lib]]
+name = "ThirdPin"
+
+[[lean_lib]]
+name = "WingBound"
+
+[[lean_lib]]
+name = "WingForce"
+
+[[lean_lib]]
+name = "WingExit"
+
+[[lean_lib]]
+name = "FinishOuter"
+
+[[lean_lib]]
+name = "Charts"
+
+[[lean_lib]]
+name = "FourLeft"
+
+[[lean_lib]]
+name = "FourShape"
+
+[[lean_lib]]
+name = "TenStart"
+
+[[lean_lib]]
+name = "MatchPick"
+
+[[lean_lib]]
+name = "RestoreGrid"
+
+[[lean_lib]]
+name = "TableMasks"
+
+[[lean_lib]]
+name = "TableForbidden"
+
+[[lean_lib]]
+name = "TableCount"
+
+[[lean_lib]]
+name = "TableCert"
+
+[[lean_lib]]
+name = "TenCharts"
+
+[[lean_lib]]
+name = "TenStar"
+
+[[lean_lib]]
+name = "TenTriangle"
+
+[[lean_lib]]
+name = "TenSingles"
+
+[[lean_lib]]
+name = "TenList"
+
+[[lean_lib]]
+name = "CoverBits"
+
+[[lean_lib]]
+name = "TableSlice"
+
+[[lean_lib]]
+name = "TableBlock"
+
+[[lean_lib]]
+name = "TablePairs"
+
+[[lean_lib]]
+name = "ThirdBits"
+
+[[lean_lib]]
+name = "Waivers"
+
+[[lean_lib]]
+name = "GivenPair"
+
+[[lean_lib]]
+name = "TableThree"
+
+[[lean_lib]]
+name = "TableTwo"
+
+[[lean_lib]]
+name = "TableFacts"
+
+[[lean_lib]]
+name = "TenDuties"
+
+[[lean_lib]]
+name = "TenDone"
+
+[[lean_lib]]
+name = "AtomBound"
+
+[[lean_lib]]
+name = "CubicNotes"
+
+[[lean_lib]]
+name = "DoubleCharts"
+
+[[lean_lib]]
+name = "JoinedTens"
+
+[[lean_lib]]
+name = "ReverseFive"
+
+[[lean_lib]]
+name = "Pair22"
+
+[[lean_lib]]
+name = "Meet22"
+
+[[lean_lib]]
+name = "Return22"
+
+[[lean_lib]]
+name = "Grid22"
+
+[[lean_lib]]
+name = "GridAct"
+
+[[lean_lib]]
+name = "Grid22Book0"
+
+[[lean_lib]]
+name = "Grid22Book1"
+
+[[lean_lib]]
+name = "Grid22Book2"
+
+[[lean_lib]]
+name = "Grid22Book3"
+
+[[lean_lib]]
+name = "Grid22Book4"
+
+[[lean_lib]]
+name = "Grid22Book5"
+
+[[lean_lib]]
+name = "Grid22Book6"
+
+[[lean_lib]]
+name = "Grid22All"
+
+[[lean_lib]]
+name = "Close22"
+
+[[lean_lib]]
+name = "Bare17"
+
+[[lean_lib]]
+name = "SmallRows"
+
+[[lean_lib]]
+name = "Trio17"
+
+[[lean_lib]]
+name = "Options17"
+
+[[lean_lib]]
+name = "Raise17"
+
+[[lean_lib]]
+name = "Grid17"
+
+[[lean_lib]]
+name = "GridSeventeen"
+
+[[lean_lib]]
+name = "Grid17Book0"
+
+[[lean_lib]]
+name = "Grid17Book1"
+
+[[lean_lib]]
+name = "Grid17Book2"
+
+[[lean_lib]]
+name = "Grid17Book3"
+
+[[lean_lib]]
+name = "Grid17All"
+
+[[lean_lib]]
+name = "Finish17"
+
+[[lean_lib]]
+name = "EightPoint"
+
+[[lean_lib]]
+name = "EightStem"
+
+[[lean_lib]]
+name = "Grid8"
+
+[[lean_lib]]
+name = "FullStar"
+
+[[lean_lib]]
+name = "Screen20"
+
+[[lean_lib]]
+name = "Library20"
+
+[[lean_lib]]
+name = "GridMini"
+
+[[lean_lib]]
+name = "Restore20"
+
+[[lean_lib]]
+name = "ColdGrid"
+
+[[lean_lib]]
+name = "PushModel"
+
+[[lean_lib]]
+name = "ReuseLabel"
+
+[[lean_lib]]
+name = "ArcModel"
+
+[[lean_lib]]
+name = "ReadBoth"
+
+[[lean_lib]]
+name = "RestoreTip"
+
+[[lean_lib]]
+name = "DirectModel"
+
+[[lean_lib]]
+name = "PickPoles"
+
+[[lean_lib]]
+name = "SwapBack"
+
+[[lean_lib]]
+name = "SwapModel"
+
+[[lean_lib]]
+name = "TraceClosure"
+
+[[lean_lib]]
+name = "Choice67"
+
+[[lean_lib]]
+name = "Grid20Book0"
+
+[[lean_lib]]
+name = "Grid20Book1"
+
+[[lean_lib]]
+name = "Grid20Book2"
+
+[[lean_lib]]
+name = "Grid20Book3"
+
+[[lean_lib]]
+name = "Grid20Book4"
+
+[[lean_lib]]
+name = "Grid20Book5"
+
+[[lean_lib]]
+name = "Grid20Book6"
+
+[[lean_lib]]
+name = "Grid20Book7"
+
+[[lean_lib]]
+name = "Grid20Book8"
+
+[[lean_lib]]
+name = "Grid20Book9"
+
+[[lean_lib]]
+name = "Grid20Book10"
+
+[[lean_lib]]
+name = "Grid20Book11"
+
+[[lean_lib]]
+name = "Grid20Book12"
+
+[[lean_lib]]
+name = "Grid20Book13"
+
+[[lean_lib]]
+name = "Grid20Book14"
+
+[[lean_lib]]
+name = "Grid20Book15"
+
+[[lean_lib]]
+name = "Grid20Book16"
+
+[[lean_lib]]
+name = "Grid20Book17"
+
+[[lean_lib]]
+name = "Grid20Book18"
+
+[[lean_lib]]
+name = "Grid20Book19"
+
+[[lean_lib]]
+name = "Grid20Book20"
+
+[[lean_lib]]
+name = "Grid20Book21"
+
+[[lean_lib]]
+name = "Grid20Book22"
+
+[[lean_lib]]
+name = "Grid20Book23"
+
+[[lean_lib]]
+name = "Grid20All"
+
+[[lean_lib]]
+name = "GridDirect20"
+
+[[lean_lib]]
+name = "GridSwap20"
+
+[[lean_lib]]
+name = "GridPush20"
+
+[[lean_lib]]
+name = "GridArc20"
+
+[[lean_lib]]
+name = "Final67"
+
+[[lean_lib]]
+name = "Statement67"
+
+[[lean_lib]]
+name = "Minimax67"
