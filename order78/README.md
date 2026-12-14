@@ -7,7 +7,7 @@ Let *A* consist of 78 distinct real numbers. Suppose every four points of *A* de
 
 This is a finite result for [Erdős problem 757](https://www.erdosproblems.com/757). The optimal density over all orders remains open. We make no claim of priority. The [order-67 proof](../README.md) and its original build are preserved separately.
 
-**Version 2 · 14 December 2026 UTC.** A fresh Lean build reproduced the original transcript byte for byte. The kernel replay also passed for a statement spelling out both bounds, including doubles. The proof is unchanged. See the [preprint](Order78.pdf), [verification note and replay commands](VERIFICATION.md) and [Diderot record](https://projectdiderot.com/papers/fecc79b6-9246-4206-8c47-799b70dc152f).
+**Version 2 · 14 December 2026 UTC.** A fresh Lean build reproduced the original transcript byte for byte. The kernel replay also passed for a statement spelling out both bounds, including doubles. The proof is unchanged. See the [preprint](Order78.pdf), [verification note and replay commands](VERIFICATION.md) and [Diderot v2](https://projectdiderot.com/papers/be6b10f1-70a0-4ba6-b9c4-b7baca2d22cd).
 
 ## Inspect the result
 
