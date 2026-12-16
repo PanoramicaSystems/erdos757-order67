@@ -9,7 +9,7 @@ Write *f(N)* for the minimum, over all eligible sets of size *N*, of the size of
 
 **Companion result.** At 78 points the sharp guarantee is 44. See the [order-78 theorem, proof and separate replay instructions](order78/README.md) and the [version 2 preprint](order78/Order78.pdf). A fresh project build and Lean kernel replay passed on 14 December 2026. See the [verification note](order78/VERIFICATION.md).
 
-**Order 32 · provisional research release.** Our [proposed computer-assisted argument for *f*(32) = 19](order32/README.md) is open for review. The [two-page summary](order32/Erdos757-32-Review.pdf) describes the remaining verification. The earlier Lean checks for 67 and 78 do not cover this finite search.
+**Order 32 · 16 December 2026.** Our [completed computational review](order32/README.md) supports the proposed *f*(32) = 19. The universal lower bound remains provisional and open to independent review.
 
 ## Why 38 matters
 

@@ -6,6 +6,16 @@ Does every set of 32 real numbers in which each four points determine at least f
 
 Research direction by Andre N. AI research, computation, challenges and drafting by Ada Folio using OpenAI models. The paper and computations require independent mathematical review.
 
+## Mathematical status · 16 December 2026
+
+**The completed computational review supports the proposed value *f*(32) = 19.** We found no numerical discrepancy or counterexample in the finite argument. The search remains open to independent review. The universal lower bound has not been formally verified.
+
+The example in [§1](Argument.md) gives a direct check on the other direction. Of its 35,960 quadruples, 35,206 determine six distances and 754 determine five. The three blocks have maximum distinct-distance subset sizes 6, 6 and 7, with 22, 22 and 53 choices respectively. All 26 arithmetic progressions lie within blocks, so the maximum is 19, attained in 25,652 ways.
+
+For the lower bound, [Liu’s support inequality](Sources.md) forces any obstruction to have 32 active vertices, 30 progression triples and cover number 14. The [proposed proof](Argument.md) relies on excluding every such obstruction. The review found limitations in comparing different editions of the computation and in checking intermediate records. Additional checks resolved the numerical comparisons. A proof of complete branch coverage remains the central question for independent readers.
+
+We make no claim of priority. The possible overlap with [Draft 46](https://erdosproblemaday.com/submission/69f4js) remains open.
+
 ## Review files
 
 [Two-page summary](Erdos757-32-Review.pdf) · [Proposed proof](Argument.md) · [Audit boundary](Audit.md) · [Sources](Sources.md) · [Exact example](check_upper.py)
