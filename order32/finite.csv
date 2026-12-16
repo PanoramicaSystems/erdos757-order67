@@ -1,0 +1,41 @@
+size,support_lower,chain_upper,comparison,value_without_candidate
+1,1,1,bounds agree,1
+2,2,2,bounds agree,2
+3,2,2,bounds agree,2
+4,3,3,bounds agree,3
+5,3,4,linearity,4
+6,4,4,bounds agree,4
+7,5,5,bounds agree,5
+8,5,5,bounds agree,5
+9,6,6,bounds agree,6
+10,6,6,bounds agree,6
+11,7,7,bounds agree,7
+12,7,7,bounds agree,7
+13,8,8,bounds agree,8
+14,8,9,known example and lower bound,8
+15,9,9,bounds agree,9
+16,10,10,bounds agree,10
+17,10,10,bounds agree,10
+18,11,11,bounds agree,11
+19,11,11,bounds agree,11
+20,12,12,bounds agree,12
+21,12,12,bounds agree,12
+22,13,13,bounds agree,13
+23,13,14,Turcotte,14
+24,14,14,bounds agree,14
+25,15,15,bounds agree,15
+26,15,15,bounds agree,15
+27,16,16,bounds agree,16
+28,16,16,bounds agree,16
+29,17,17,bounds agree,17
+30,17,17,bounds agree,17
+31,18,18,bounds agree,18
+32,18,19,current question,
+33,19,19,bounds agree,19
+34,20,20,bounds agree,20
+35,20,20,bounds agree,20
+36,21,21,bounds agree,21
+37,21,21,bounds agree,21
+38,22,22,bounds agree,22
+39,22,22,bounds agree,22
+40,23,23,bounds agree,23

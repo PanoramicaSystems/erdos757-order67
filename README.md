@@ -9,6 +9,8 @@ Write *f(N)* for the minimum, over all eligible sets of size *N*, of the size of
 
 **Companion result.** At 78 points the sharp guarantee is 44. See the [order-78 theorem, proof and separate replay instructions](order78/README.md) and the [version 2 preprint](order78/Order78.pdf). A fresh project build and Lean kernel replay passed on 14 December 2026. See the [verification note](order78/VERIFICATION.md).
 
+**Order 32 · provisional research release.** Our [proposed computer-assisted argument for *f*(32) = 19](order32/README.md) is open for review. The [two-page summary](order32/Erdos757-32-Review.pdf) describes the remaining verification. The earlier Lean checks for 67 and 78 do not cover this finite search.
+
 ## Why 38 matters
 
 On 21 October 2026, [Henry Turcotte’s project, K63/C005](https://github.com/hturcotte1/Erdos-757/blob/19e4584ad10efc9dcff1c781035a97eaeb098fc4/results/FINAL_REPORT.md#L222), recorded a 67-point set with maximum Sidon size 38. It extended the anonymous reader’s self-similar construction from [Erdős Problem a Day, submission 7bkzb8](https://erdosproblemaday.com/day/757-reader-five-ninths-refereed). This gave the upper bound.

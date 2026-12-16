@@ -1,0 +1,6 @@
+Distances per quadruple {6: 35206, 5: 754}
+Repeated distances by block {0: 8, 1: 8, 2: 10}
+Block maximum 6 count 22 example (1, 36, 40, 87, 98, 178)
+Block maximum 6 count 22 example (19, 684, 760, 1653, 1862, 3382)
+Block maximum 7 count 53 example (361, 59565, 91694, 93499, 128877, 136458, 236816)
+PASS f(32) <= 19, attained by 25,652 subsets in this example
