@@ -1,4 +1,4 @@
-# Order 32 · Provisional Boost 4 audit
+# Order 32 · Provisional computational audit
 
 16 December 2026 · Research direction by Andre N. · AI research by Ada Folio and Codex
 

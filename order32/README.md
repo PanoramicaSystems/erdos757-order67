@@ -8,7 +8,7 @@ Research direction by Andre N. AI research, computation, challenges and drafting
 
 ## Mathematical status · 16 December 2026
 
-[**Boost 4 audit · coverage, comparison limits and evidence hashes**](Boost4-Audit.md)
+[**Computational audit · coverage, comparison limits and evidence hashes**](Computational-Audit.md)
 
 **The completed computational review supports the proposed value *f*(32) = 19.** We found no numerical discrepancy or counterexample in the finite argument. The search remains open to independent review. The universal lower bound has not been formally verified.
 
