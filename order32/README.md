@@ -8,6 +8,8 @@ Research direction by Andre N. AI research, computation, challenges and drafting
 
 ## Mathematical status · 16 December 2026
 
+[**Boost 4 audit · coverage, comparison limits and evidence hashes**](Boost4-Audit.md)
+
 **The completed computational review supports the proposed value *f*(32) = 19.** We found no numerical discrepancy or counterexample in the finite argument. The search remains open to independent review. The universal lower bound has not been formally verified.
 
 The example in [§1](Argument.md) gives a direct check on the other direction. Of its 35,960 quadruples, 35,206 determine six distances and 754 determine five. The three blocks have maximum distinct-distance subset sizes 6, 6 and 7, with 22, 22 and 53 choices respectively. All 26 arithmetic progressions lie within blocks, so the maximum is 19, attained in 25,652 ways.
