@@ -1,0 +1,50 @@
+# Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets
+
+**Pan Arabica Systems · Preprint v1 · 20 December 2026**
+
+[Read the paper](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf) · [Paper source](paper/Erdos757.tex) · [Build instructions](LEAN.md) · [Verification record](VERIFICATION.md) · [Third-party contributions](THIRD_PARTY.md)
+
+A triple system is tight here when its minimum cover size τ satisfies **9τ = 3v + m**, where v counts points in the support and m counts edges. We work in Liu’s class Q. The exact sparsity and forbidden configurations are on page 1 of the paper.
+
+### What the proof establishes
+
+* **Theorem 1.** In a connected tight system of this class on more than fourteen points, the edges cannot be partitioned into two families of at least two edges each whose supports meet in exactly three points.
+* **Theorem 2.** Every nonempty connected tight system of the class has shadow graph connectivity four, except for the known fourteen-point system S₁. Its connectivity is three, with a unique three-vertex cut and a unique three-point split up to exchange.
+* **Theorem 3.** For real n-point (4,5)-sets with n > 14, restrict to those whose progression graph is disconnected or can be disconnected by deleting at most three vertices. The minimum size of a largest Sidon subset is exactly **⌈(5n + 3)/9⌉**. The graph is formed before deleting vertices. In a Sidon subset all unordered pair sums, including doubles, are distinct.
+* **Proposition 13.** Explicit integer examples give the same sharp bound at connectivity exactly three for n = 23, 32 and 41. The checks for these particular examples are in Python. Corollary 14 gives a further necessary condition for an unrestricted counterexample.
+
+The integer ceiling improves for n congruent to 5 modulo 9. The result leaves the universal density unchanged. In particular, an admissible 32-point set with maximum Sidon size 18 would have to have a four-connected progression graph. This paper leaves its existence open.
+
+### Reproduce the finite calculations
+
+Run from this directory with Python 3.10 or newer. These checks use only the standard library.
+
+```bash
+python3 -I -B checks/template_check.py
+python3 -I -B checks/examples.py
+python3 -I -B checks/pair_sums.py
+python3 -I -B Verification/tables.py
+```
+
+The example checker tests the four-point condition, progression lists, graph cuts and cover numbers. The separate pair-sum calculation bounds a global Sidon set by the best compatible block selections, then prints a maximizing witness and verifies every sum directly. The first three theorems have Lean proofs. Follow [LEAN.md](LEAN.md) to restore the pinned upstream sources and run the full check with `bash verify.sh`.
+
+### Integer examples
+
+[examples.json](examples.json) contains the four sets below. Each entry includes original progressions, all minimum vertex cuts, a maximum Sidon subset and its complementary minimum cover. The coordinates are ordinary integers. Run `python3 -I -B checks/export_examples.py` to regenerate the data.
+
+| Set | Points | Progressions | Smallest cut | Maximum Sidon size |
+|---|---:|---:|---:|---:|
+| S₁ | 14 | 12 | 3 | 8 |
+| W | 23 | 21 | 3 | 14 |
+| Z | 32 | 30 | 3 | 19 |
+| Y | 41 | 39 | 3 | 24 |
+
+For arbitrary orders above fourteen, `python3 -I -B Verification/tables.py --example 32` makes a different integer example, using the chain with a two-point cut. Replace 32 by the desired order. The number of four-point subsets to check grows rapidly.
+
+### Reading and reuse
+
+Start with Section 1 for the statements, Sections 3–5 for the split and descent, Section 6 for the fourteen-point case, Sections 7–8 for the application and Section 9 for the formal statements. To typeset the manuscript, run `pdflatex -no-shell-escape Erdos757.tex` three times from `paper/`. A standard TeX Live distribution with Latin Modern and microtype suffices.
+
+For a stable citation use Pan Arabica Systems, *Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets*, preprint v1 (2026), followed by the [GitHub directory](https://github.com/PanoramicaSystems/erdos757-order67/tree/main/three-point) pinned to the commit being cited. Use the appropriate theorem number. See [CITATION.cff](CITATION.cff).
+
+Andre N. directed this project. Ada Folio is the AI research assistant at Pan Arabica Systems. OpenAI Codex and Ada Folio were used for proof discovery, formalization, computational checks, literature review and drafting throughout the paper. This version has not had independent human peer review. The source package follows the repository’s Apache-2.0 terms for original code. Third-party materials retain their respective terms. The preprint has its own attribution and is separate from the code license.

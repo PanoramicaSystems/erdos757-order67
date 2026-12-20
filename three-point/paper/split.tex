@@ -1,0 +1,64 @@
+\section{Reducing a three-point split to three pairs}\label{sec:reduce}
+We first work without a lower bound on the order. Throughout this section $H\in\cQ$ is nonempty, connected and tight.
+
+\subsection{Orienting the split}
+For a partition $H=A\mathbin{\dot\cup}B$ into two nonempty edge families, compute each slack on its own support. Write $X=\supp(A)\cap\supp(B)$, $r=|X|$, and $\delta=\tau(A)+\tau(B)-\tau(H)\ge0$. Then
+\begin{equation}\label{eq:sum}
+             s_A+s_B=3r-9\delta .
+\end{equation}
+
+\begin{lemma}\label{lem:small}
+Every such partition has $r\ge3$, even if one side has only one edge.
+\end{lemma}
+\begin{proof}
+Connectedness excludes zero. For $r=1,2$ equation~\eqref{eq:sum} gives $\delta=0$. Each shared point must therefore be excluded on at least one side, since otherwise the union of two minima saves a point. Lemma~\ref{lem:bad} rules out $r=1$. For $r=2$, the exclusions must be on the same side, say $A$, with $s_A=6$ and $s_B=0$. Delete one shared point from $A$. This preserves $\tau(A)$ and leaves slack at most two. The other shared point is therefore available, since even an excluded isolate would cost three. Restoring the deleted point gives a cover through both of size $\tau(A)+1$. Combining it with a minimum through both on $B$ saves one point overall, a contradiction.
+\end{proof}
+
+Now suppose we have a three-point split with $X=\{x,y,z\}$. By \eqref{eq:sum}, $\delta\le1$. Equality would make both sides tight. Minima sharing a prescribed pair would then save at least two, impossible. Hence $\delta=0$ and no shared point is available on both sides. Orient so that $s_A\ge s_B$. If a point were excluded on $B$, then $s_B=4$ by Lemma~\ref{lem:bad}. The other two would be excluded on $A$, at slack only five. Thus all three are excluded on $A$ and $s_A\ge7$.
+
+If $x,y$ are compatible on $B$, then $y$ is excluded on $A-x$. Otherwise restoring $x$ and using the compatible minimum on $B$ gives $\delta\ge1$. Since $A-x$ has slack at most $s_A-4\le5$, no two compatible pairs on $B$ can share a point of $X$. This rules out $(s_A,s_B)=(9,0)$ by Lemma~\ref{lem:tight}.
+
+In case $(8,1)$ choose $x$ in no compatible pair on $X$ in $B$. It is available on $B$. Its deletion excludes $y,z$ at slack $7-d_B(x)$, so $d_B(x)=1$. Both neighbors of $x$ are excluded on $B-x$, since a minimum through either would already cover $B$. Only two exclusions fit at slack six. Thus the edge at $x$ is $xyz$. Moving this edge to $A$ leaves a nonempty other side sharing at most $y,z$, contrary to Lemma~\ref{lem:small}.
+
+It follows that $(s_A,s_B)=(7,2)$. Compatibility of $x,y$ on $B$ would exclude $y$ on $A-x$ at slack at most three. An excluded point at slack at most three must be isolated. The isolate costs three units, forcing $4-d_A(x)=3$ and hence $d_A(x)=1$. Deleting the isolated $y$ now leaves a tight ground. The sole edge at $x$ is $xyw$ with $w\ne z$ since a minimum of $A$ misses $X$. A minimum of this tight ground through $w,z$ would cover $A$ and contain $z$, a contradiction. All three pairs on $B$ are therefore incompatible. Moreover $xyz\notin B$, since adjoining it to $A$ would increase $\tau(A)$ by one and leave negative slack. Every point of $X$ is available on $B$. The deletion of $x$ there excludes $y,z$ at slack $8-d_B(x)$, so $d_B(x)\le2$.
+
+\subsection{The pencil}
+For three distinct tips $x,y,z$ on an old ground, with $xyz$ absent, insert four new points $h,i,j,k$ and four edges
+\[
+                   ijk,\quad hix,\quad hjy,\quad hkz.
+\]
+We call these the rim and the three spokes of a pencil. This attachment preserves $\cQ$. Linearity is immediate. Each choice of $q$ pencil edges uses at least $q$ fresh points, preserving sparsity when at least one old edge occurs. The pencil alone satisfies sparsity by inspection. In either forbidden template every point has degree at least two. A copy using any pencil edge must therefore contain the rim and every spoke, since the three rim points have degree two. Every $Q_8$ edge needs a vertex of degree at least three, impossible on the rim. For $F_7$ the remaining edge would have to be $xyz$.
+
+If no two tips occur together in an old minimum, attaching the pencil raises the cover number by two. Indeed, a point of the rim is required. If the old part is a minimum, one fresh point cannot meet the rim and the at least two spokes still needed. Conversely $h,i$ suffice with any old minimum.
+
+Attach a pencil to $B$. The weight increases by sixteen, so the result is tight. Every component away from the rim avoids the spokes and all tips. Such a component would be separated from the rest of $H$, which is impossible. Hence the result is connected, with gap two by Lemma~\ref{lem:tight}. Since the attachment preserves the gap, $g_B=2$. As $g_A+g_B=g_H+3=5$, we get $g_A=3$.
+
+\subsection{The four-edge side}
+We show first that no two tips are adjacent in $A$. Suppose $xyw\in A$, where $w\ne z$. Remove just this edge to obtain $D$. The cover number is unchanged, and $x,y$ remain excluded as in Lemma~\ref{lem:bad}. Now $s_D=6$ and $g_D=4$. A minimum of $D$ through $w,z$ would cover $A$ and contain $z$, which is impossible.
+
+Add a fresh leaf on $xy$ to $D$. If the extension were disconnected, an edge component away from the new edge would avoid $x,y$ and could meet the rest of the original $H$ only at $w,z$. This contradicts Lemma~\ref{lem:small}. Hence the slack-six argument supplies an intact block in $D$, avoiding $x,y$ in its interior $I$. Strip it, leaving gap three and slack six.
+
+The point $z$ must belong to $I$. Otherwise $B$ misses $I$, and only $xyw$ can add to the six edges meeting $I$ in $H$, contrary to Lemma~\ref{lem:tight}. If $w$ is exterior, it is available after stripping, since the only exclusions are $x,y$. Restore through $z$, giving a minimum through $w,z$. If both are interior and both ends are available, the one-end completion in \eqref{eq:port} gives the same contradiction. In the remaining case the ends are $x,y$. The stripped system has an edge, since three isolated points would have slack nine. Its edges can meet the remainder of $H$ only at $x,y$, contrary to Lemma~\ref{lem:small}. This proves the asserted nonadjacency.
+
+Attach $axy,bxz,tab$ on fresh labels to $A$ as in Lemma~\ref{lem:bad}. Every component of $A$ meets $X$ by connectedness of $H$. The extension is connected, of gap three and slack one, with leaf $t$. Its intact block avoids $tab$. If neither of the two arms $axy,bxz$ belongs to the base, the tips miss the interior and the block persists intact in $H$, which is impossible. Since $a,b$ are exterior and a base edge contains at most one exterior label, either arm in the base forces $x$ into its interior and hence forces both arms into the base.
+
+Stripping leaves $a,b$ as leaves on the same edge $tab$ at gap two. If there were another edge, removing $tab$ would leave a nonempty family whose support had decreased by at least two and whose edge count had decreased by one. This violates sparsity. Thus the stripped ground has size three. We have proved
+\begin{equation}\label{eq:side}
+        v(A)=7,\qquad m(A)=4,\qquad \tau(A)=2,\qquad v(H)=v(B)+4 .
+\end{equation}
+
+\subsection{The first use of the order bound}
+Assume henceforth that $v(H)>14$, so $v(B)>10$. If $d_B(x)=2$, then $D=B-x$ has slack six, gap three and exclusions $y,z$. Its extension by a fresh leaf on $yz$ is connected by gap. Take the block given by the slack-six argument and strip it in $D$.
+
+Write the lost edges as $xP,xQ$. At least one pair touches the interior, since otherwise the block persists in $H$. Suppose $P$ touches. If $Q$ has an exterior point other than $y,z$, choose a minimum after stripping containing that point, then prescribe an interior contact of $P$ on restoration. This covers $B$ at cost $\tau(D)=\tau(B)-1$. Thus $Q$ also touches the interior since $xyz\notin B$. By symmetry all exterior contacts lie in $\{y,z\}$. If both ends are available, use the one-end test on the two interior contacts to obtain the same contradiction. Thus the ends are $y,z$. The stripped ground has $v(B)-8>2$ points at gap two. It has edges and they meet the rest of $H$ only through $y,z$, again impossible by Lemma~\ref{lem:small}. Therefore all three tips are leaves of $B$.
+
+\subsection{The residual family and the reverse construction}
+The tips lie on distinct edges $xP_1,yP_2,zP_3$, since two leaves on one edge are impossible at gap two with more than one edge. Peel these three leaves, one at a time, keeping gap two and full support throughout. Call the result $R$, and set $n=v(R)=v(H)-7>7$ and $t=\tau(R)$. Each pair is nonadjacent in $R$ by linearity. The weight has fallen by twelve from slack two, so the saving in cover number is at least two. Saving three would allow us to add all three tips to a minimum of $R$ and get a minimum of $B$ containing incompatible points. Therefore
+\[
+        \tau(B)=t+2,\quad m(R)=n-2,\quad s(R)=8,\quad 4n=9t+10 .
+\]
+In particular $n\equiv7\pmod9$ and $n\ge16$. A minimum of $R$ meeting one pair could be extended using the other two tips, again impossible. Every cover of $R$ meeting all three pairs covers $B$ and has size at least $t+2$.
+
+If two pairs shared $u$, deleting $u$ would preserve the cover number and leave slack at most four. Restoring $u$ to any minimum then meets the first two pairs. The third must avoid $u$ and both its members must be excluded after deletion, impossible at that slack. The six points are distinct.
+
+Conversely, suppose we have any $R\in\cQ$ on its support of order $n>7$, gap two and slack eight, with three disjoint nonadjacent pairs of excluded points satisfying this same cover condition. Add the three arms, each with its own fresh tip, and attach a pencil on the tips. The attachments preserve $\cQ$. According as the old part of a cover meets zero, one, two or three pairs, its excess over $t$ is at least $0,1,1,2$, respectively. The required additional costs are at least $4,3,3,2$, respectively. Indeed, each missed pair forces its tip, and a single rim point can cover only one remaining spoke. Thus the new cover number is at least $t+4$. The added weight is 28 and the old slack was eight, giving equality by \eqref{eq:liu}. The result is connected by gap two, has order $n+7>14$, and splits across the three tips. Any smaller such residual would therefore contradict minimality of a least host.

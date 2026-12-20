@@ -1,0 +1,212 @@
+\section{The exceptional system and vertex connectivity}
+\label{sec:endpoint}
+
+We determine the equality cases that admit a three-point split. The
+example that occurs in the proof is among the fourteen-point types
+studied by Turcotte and Salavatov \cite{Tur,Sal}. It also occurs in the
+pencil analysis of Open Problems Lab \cite{OPL,ATOM}. We will not need
+an enumeration of these types.
+
+\subsection{Reduction to two pairs}
+
+Let $H\in\cQ$ be nonempty, connected and tight, and write $v=v(H)$,
+$m=m(H)$. Since $m=v-2$ and every supported point has degree at least
+two,
+\[
+  2v\le 3m=3v-6,\qquad 4v-2=9\tau(H).
+\]
+Thus $v\ge 6$ and $v\equiv5\pmod 9$, so $v\ge14$. If $H$ has a
+three-point split with at least two triples per side, Theorem~\ref{thm:main} gives
+$v=14$ and $\tau(H)=6$.
+
+Orient the partition as before, with shared points $X=\{x,y,z\}$.
+The argument through $v(A)=7$ used no strict order bound. In particular,
+\[
+ (v(A),m(A),\tau(A))=(7,4,2),\qquad
+ (v(B),m(B),\tau(B))=(10,8,4).
+\]
+The edges of $B$ missing $X$ lie on seven points, so there are at most
+five of them. By Liu's bound \cite{Liu} their cover number is at most
+$\lfloor(3\cdot7+5)/9\rfloor=2$. If $X$ met all of $A$, this would
+give a cover of $H$ of size at most five. Thus $A$ contains a rim
+$ijk$ disjoint from $X$. No edge of $A$ contains two points of $X$,
+so each of the other three edges contains one. Each must use the sole
+remaining point $h$ outside $X\cup\{i,j,k\}$, since it cannot meet
+the rim twice. Linearity forces distinct rim contacts, giving the pencil
+\[
+                  A=\{ijk,hix,hjy,hkz\}.
+\]
+
+Each tip has degree one or two in $B$, and no minimum cover of $B$
+contains two tips. If all three were leaves, their edges would be
+distinct, since deleting an edge containing two leaves would violate
+sparsity. Peeling them leaves a family $R$ of five edges supported
+on all seven remaining points, again by sparsity.
+Liu's bound gives $\tau(R)\le2$, while a cover of size at most one
+could be extended by all three tips to a cover of $B$ of size at most
+four, impossible. Hence $\tau(R)=2$ and its slack is eight. As in the
+residual argument, a minimum of $R$ avoids each of the three pairs left
+by the peeled edges, since otherwise adding the other two tips suffices.
+If two pairs shared a point $u$, deleting this excluded point would leave
+the cover number unchanged at slack at most four. Restoring $u$ to
+any minimum would meet both pairs. Meeting the third as well would
+give a cover of $B$ of size three. Hence the third pair must avoid
+$u$ and both its members must be excluded after deletion. This
+requires slack at least six. Hence the six points are distinct, leaving
+only one point for a two-point minimum.
+
+We may therefore take $d_B(x)=2$. The family $D=B-x$ has six edges
+on nine retained points, cover number three, slack six and gap three.
+The points $y,z$ are excluded in $D$. The slack-six block argument
+applies, since adding a fresh leaf on $yz$ preserves gap three and
+hence connectedness. Its six base edges exhaust $D$. The two excluded
+points must be the ends $1,2$, since each interior point belongs to
+a three-point cover of the base. Write the remaining edges of $B$ as $xP,xQ$, where
+$P,Q$ are disjoint pairs by linearity. Neither pair is $12$, since
+$xyz\notin B$.
+
+\subsection{A four-cycle test}
+
+The following sets cover the three respective bases. The last column
+lists four-point covers that contain both ends. Each entry can be
+checked against the six edges in its row.
+\[
+\begin{array}{c|l|l}
+\text{Row} & \text{Covers of size three} & \text{Covers of size four}\\ \hline
+1 & 345,348,349,369,378,389,456,457 & 1269,1278\\
+2 & 349,358,367,368,369,389,457 & 1267,1268,1269\\
+3 & 348,368,389,458,478,568,589,678,789 & 1259,1267
+\end{array}
+\]
+In each row, join two labels when no displayed cover contains them
+both. A displayed cover meeting both $P$ and $Q$ would cover $B$,
+either with three points or with four including the incompatible ends.
+Thus all four cross pairs between $P$ and $Q$ must be edges of this
+graph. This implication needs no completeness assertion about the covers.
+
+The ends are nonadjacent and have the same neighbors. Deleting from
+the complete graph the pairs contained in the displayed covers gives
+the following list, with isolated interior vertices omitted. Parentheses
+in the last column denote cycles in cyclic order.
+\[
+\begin{array}{c|c|l}
+\text{Row}& N(1)=N(2) & \text{Graph on }\{3,\ldots,9\}\\ \hline
+1 & \{3,4,5\} & (5,8,6,7,9)\\
+2 & \{3,4,5\} & (4,6,5,9,7,8)\\
+3 & \{3,4,8\} & (3,5,7),\ (4,6,9)
+\end{array}
+\]
+No interior graph contains a four-cycle. A four-cycle using both ends
+would have them opposite, making $12$ one of the pairs. With exactly
+one end, the opposite vertex must have two interior neighbors in
+$N(1)$. Only vertex $6$ in row~2 qualifies, with neighbors $4,5$.
+Thus the two pairs are $16,45$ or $26,45$. The permutation
+$(1\ 2)(4\ 5)(8\ 9)$ preserves that base and interchanges the choices.
+Interchanging the corresponding rim points extends it over the pencil.
+
+\subsection{Existence and uniqueness}
+
+Up to relabelling, the only candidate is consequently the system
+$S_1=A\cup B$ given by
+\begin{equation}\label{eq:sone}
+\begin{aligned}
+ A&=\{ijk,hix,hj1,hk2\},\\
+ B&=\{134,235,367,468,569,789,x16,x45\}.
+\end{aligned}
+\end{equation}
+The sets of labels of $A$ and $B$ meet in $\{x,1,2\}$. For an integer
+realization, use the first example in \cite[Table~5]{Sal}, with the
+following correspondence.
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{Label}&1&2&3&4&5&6&7&8&9\\ \hline
+\text{Value}&390&106&290&490&474&526&408&454&500
+\end{array}
+\]
+Here $(x,h,i,j,k)=(458,0,229,195,212)$. Each displayed triple is a
+progression, and the twelve midpoints are distinct. This proves
+sparsity directly, since the two extremes of any nonempty selection
+cannot be its midpoints. Among the $\binom{14}{2}$ positive pair
+distances, the only repeated lengths are
+\[
+     16,17,26,36,46,68,100,106,118,184,195,229,
+\]
+each occurring twice as the step of one displayed progression.
+This list follows by subtracting each value from the larger ones.
+It follows that these are all the progressions. Linearity is immediate
+from \eqref{eq:sone}. Two repetitions among four points would require
+two progressions sharing at least two points, so the set is admissible.
+
+For completeness one can exclude $F_7,Q_8$ directly. Both have minimum
+degree two and have five or six edges. In a copy meeting $A$ in an
+edge, the rim points of degree two force the whole pencil $A$. There
+are at most two further edges, each with points outside $\supp(A)$.
+Every such exterior point must occur twice. By linearity there must
+therefore be two further edges with the same single exterior point.
+Only $x16$ has just one point outside $\supp(A)$, which is impossible.
+In $B$, a copy must meet the pencil
+$C=\{789,367,468,569\}$ in an edge, since only four edges of $B$
+remain outside it. Its rim $789$ similarly forces all of $C$. The
+exterior parts of the four remaining edges relative to $\supp(C)$ are
+$\{1\},\{2\},\{x,1\},\{x\}$, again impossible. Hence $S_1\in\cQ$.
+It is connected by gap two.
+
+To see that $\tau(B)=4$, observe that any cover of $C$ omitting $6$
+must meet each of $37,48,59$. Three such points miss $x16$.
+A cover containing $6$ also needs a point of $789$, and one further
+point cannot meet $134,235,x45$ simultaneously. The set $\{1,3,4,9\}$
+does cover $B$. Moreover, if a four-point cover contained two tips
+from $\{x,1,2\}$, the remaining two points would have to cover $C$,
+forcing $6$ and one point of $789$. This misses one of $134,235,x45$.
+Every cover of $S_1$ needs a rim point of $A$ outside $\supp(B)$.
+If it has just four points on $\supp(B)$, it needs at least two
+outside, since a single rim point hits only one spoke and at most one
+tip is present. Adding $h,i$ to the displayed cover of $B$ suffices.
+Thus $\tau(S_1)=6$ and $3\cdot14+12=9\cdot6$.
+
+In any such partition the pencil rim consists of three degree-two
+points and its hub has degree three in the whole system, since neither
+the rim nor the hub lies on the other side. The only edges of
+\eqref{eq:sone} with all three degrees equal to two are $ijk$ and
+$789$. The three other edges through $7,8,9$ have common point $6$
+of degree four. Hence the rim is $ijk$, and the other edges through
+its points determine the pencil. This proves uniqueness up to
+exchanging the two families.
+
+\subsection{Passing to the shadow graph}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:class}]
+On the support of $H$, suppose deleting $C$ leaves nonempty parts
+$U,W$ with no adjacency between them. In the fixed shadow graph this
+means that every original triple misses $U$ or misses $W$. Assign all
+triples missing $W$ to one family and the rest to the other. Each
+point of $U$ has all its incidences in the first family, and each
+point of $W$ in the second. Minimum degree two in $H$ gives at least
+two triples per family. Their shared support is contained in $C$ and
+has size at least three by the small-cut argument. Thus if $|C|\le3$,
+the shared support equals $C$ and the classification above applies.
+
+Conversely, a three-point split yields such a cut.
+Each side has at least four supported points by sparsity, so both
+exclusive parts are nonempty. In $S_1$ the three-vertex cut is therefore unique,
+with values $\{106,390,458\}$ in the integer realization. Finally the
+mean degree in $H$ is $3-6/v$, so some point has degree two. Its four
+distinct neighbors in the shadow graph separate it from the other
+surviving points, since $v\ge14$. This gives connectivity four in
+every remaining case.
+\end{proof}
+
+For later use, let $E\in\cQ$ have arbitrary ground $V\supseteq\supp(E)$
+with $|V|>14$. If its fixed shadow graph is disconnected or can be
+disconnected by deleting at most three vertices, then
+\begin{equation}\label{eq:ground}
+                        9\tau(E)+3\le4|V|.
+\end{equation}
+This is immediate for $E=\varnothing$. Otherwise,
+\[
+ 4|V|-9\tau(E)=4(|V|-v(E))+(v(E)-m(E))
+                  +\bigl(3v(E)+m(E)-9\tau(E)\bigr).
+\]
+The summands are at least zero, two and zero, respectively. Equality
+at two would give full support, gap two and tightness. Gap two forces
+connectedness, contradicting Theorem~\ref{thm:class} at this order.

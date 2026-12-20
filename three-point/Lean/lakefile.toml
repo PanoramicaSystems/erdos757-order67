@@ -1,0 +1,15 @@
+name = "descent757"
+defaultTargets = ["Verified"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "OPL"
+globs = ["OPL.+"]
+
+[[lean_lib]]
+name = "Verified"
+roots = ["Frame", "Window", "Low", "Attach", "Extend", "Base", "Extract", "Origins", "Leaf", "Closing", "Contacts", "Lifts", "Grounds", "Links", "Shrink", "Support", "Reduce", "Descent", "Join", "ArmCost", "Entrypoint", "Statement", "Verified"]

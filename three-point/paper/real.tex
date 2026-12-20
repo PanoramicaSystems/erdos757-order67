@@ -1,0 +1,202 @@
+\section{Sidon subsets and small vertex cuts}
+\label{sec:sidon-application}
+
+For a finite set $F\subset\mathbb R$ let $E(F)$ consist of the triples
+$\{x,y,z\}\subseteq F$ with $x<y<z$ and $x+z=2y$.
+We use the shadow of $E(F)$ on \emph{all} of $F$. In particular, a point
+on no progression is an isolated vertex. We form the graph before deleting
+any vertices, so a progression still joins its two surviving points if the
+third is deleted.
+
+\subsection{The reduction to covers}
+
+We give details of the progression argument of Ma and Tang and the
+forbidden configurations used in the work of Liu and Open Problems
+Lab~\cite{MT,Liu,OPL}.
+
+\begin{lemma}\label{lem:real-bridge}
+If $F$ is admissible, then $E(F)\in\mathcal Q$ and
+\[
+                 h(F)+\tau(E(F))=|F|.
+\]
+\end{lemma}
+
+\begin{proof}
+Four distinct points $a<b<c<d$ cannot give equal sums on disjoint pairs.
+The only possible equality, $a+d=b+c$, would give both $b-a=d-c$ and
+$c-a=d-b$, leaving at most four distinct distances. After cancellation,
+the only remaining way for two distinct unordered pairs to have equal
+sums is $x+z=y+y$ with $x<y<z$. Thus a subset of $F$ is Sidon precisely
+when its complement in $F$ meets every progression.
+
+Distinct progressions have distinct middle points, since two different
+pairs with the same midpoint have equal sums and disjoint endpoints.
+The two extreme points of the support of a nonempty subfamily cannot
+be its middle points, giving the required sparsity. For linearity,
+normalize any two shared points to $0$ and $1$ by an affine map.
+A third point completing a progression must lie in
+$\{-1,1/2,2\}$. Any two of these possibilities together with $0,1$
+give at most four positive distances.
+
+For completeness, the following finite calculation rules out both
+forbidden configurations. Let $e_i$ be the coordinate vectors indexed
+by the labels of a template. Choosing $b$ as the middle of
+$\{a,b,c\}$ imposes the homogeneous equation with row
+$2e_b-e_a-e_c$ on the real coordinates of the labels. Reduce coordinate
+vectors modulo the span of these rows by ordinary rational elimination.
+If the reduced vectors for $i,j$ coincide, then every real solution
+has equal coordinates at $i,j$. If all reduced vectors are distinct,
+a repeated sum of two of them, using distinct indices in each pair,
+forces an equal sum on four distinct labels.
+
+Here is the whole test. Write $r_i$ for the remainder obtained by
+eliminating the pivot columns of $e_i$ in echelon order.
+\[
+\begin{array}{@{}l@{}}
+\text{For each choice of one middle per triple, in the order of the template}\\
+\quad \text{if a middle occurs twice, count case I and continue.}\\
+\quad \text{Form the rows above and compute all } r_i.\\
+\quad \text{If two } r_i \text{ coincide, count case II and continue.}\\
+\quad \text{If the list } (r_i+r_j)_{i<j} \text{ has a repeat, count case III and continue.}\\
+\quad \text{Otherwise report an unresolved choice.}
+\end{array}
+\]
+The counts exhaust the choices in each row.
+\[
+\begin{array}{c|rrr|r}
+&\mathrm{I}&\mathrm{II}&\mathrm{III}&\text{total}\\ \hline
+ F_7&189&30&24&3^5\\
+ Q_8&634&35&60&3^6
+\end{array}
+\]
+Every case contradicts either injectivity or the four-point condition.
+\end{proof}
+
+\subsection{Examples attaining the bound}
+
+Write $U(n)=\lceil(5n+3)/9\rceil$. We use the eleven-point construction
+of the anonymous contributor 7bkzb8 and the chain method of
+wearewell124578~\cite{Anon,Chain}. To cover all residue classes, we start
+with nine small sets and track the cost of omitting two specified points.
+Each extension adds nine points, increases the bound by five and exhibits
+a cut of size two.
+
+Let
+\[
+ O=\{0,49,75,83,98,101,117,119,121,159,269\},
+ \qquad I=O\setminus\{0,269\}.
+\]
+The set $O$ is admissible, as one checks by counting
+$\{y-x:x,y\in T,\ x<y\}$ for each of its $\binom{11}{4}=330$ four-element
+subsets $T$. No progression in $O$ contains both $0$ and $269$, since
+they are the extremes and their average is not an integer.
+
+\begin{lemma}\label{lem:real-layer}
+Let $W$ be an admissible set of nonnegative integers with distinguished
+points $a,a+d\in W$, where $d>0$ and $\gcd(d,269)=1$. Define
+\[
+ f(i)=269a+di,\qquad W'=269W\cup f(O).
+\]
+Then $W'$ is admissible and $|W'|=|W|+9$. If $|W|\ge3$, deleting
+$f(0),f(269)$ disconnects its fixed progression graph.
+\end{lemma}
+
+\begin{proof}
+The points $f(0),f(269)$ are $269a,269(a+d)$. The nine elements of
+$f(I)$ have distinct nonzero residues modulo $269$, and no two of these
+residues sum to zero, even with repetition. Indeed, $d$ is invertible
+modulo $269$ and $269-i\notin I$ for every $i\in I$. Thus the two
+pieces meet precisely in the displayed pair.
+
+Every nontrivial equality of two pair sums in $W'$ lies in one piece.
+To see this, count terms in $f(I)$ with multiplicity. A single such term
+is impossible modulo $269$. Two terms on the same side would have opposite
+residues, while two on opposite sides would have to be equal, making the
+equality trivial by cancellation. With three such terms, the remaining
+term belongs to $269W$ and equals $269a+d(i+j-k)$ for some $i,j,k\in I$.
+Thus $269$ divides $i+j-k$. Since $-269<i+j-k<538$, the remaining term
+is $f(0)$ or $f(269)$. The cases of zero and four terms are immediate.
+This argument includes equalities using a double, so every progression
+lies in one piece.
+
+Now four points in $W'$ cannot give an equal sum on disjoint pairs,
+by the preceding paragraph and admissibility of each piece. Thus two
+distinct intervals of equal positive length on these points must share
+an endpoint, and together they form a progression. If there were at most
+four distinct distances among the six intervals, at least two distinct
+pairs of intervals would have equal lengths. These give two different
+progressions sharing two points. They cannot both lie in one piece by
+linearity there. If they lie in different pieces, the progression in $f(O)$
+contains both $f(0)$ and $f(269)$, also impossible. This proves
+admissibility.
+
+Finally, $269W\setminus\{f(0),f(269)\}$ and $f(I)$ are nonempty when
+$|W|\ge3$, and no original progression meets both. This proves the cut
+assertion.
+\end{proof}
+
+Call a subset \emph{free} if it contains no progression. We construct, for
+every $n\ge3$, an admissible $n$-point set $W$ as in
+Lemma~\ref{lem:real-layer} with outputs $a,a+d$ satisfying
+\[
+  |S|+\mathbf{1}_{S\cap\{a,a+d\}=\varnothing}\ \le\ U(n)
+            \qquad\text{for every free }S\subseteq W.
+\]
+The initial sets are specified by the indices of their elements in
+the increasing list $O$, starting at $0$ and writing $\mathrm{A}$ for
+$10$. The outputs are given as coordinates. The last two columns bound
+the size of a free subset, first without restriction and then when
+it avoids both outputs.
+\[
+\begin{array}{c|l|c|cc}
+ n&\text{indices}&\text{outputs}&\text{all}&\text{avoiding both}\\ \hline
+ 3&014&0,49&2&1\\
+ 4&0124&0,49&3&2\\
+ 5&01234&0,49&4&3\\
+ 6&012458&0,101&4&3\\
+ 7&1234689&49,75&5&4\\
+ 8&01234689&0,159&5&4\\
+ 9&012345678&0,75&6&5\\
+ 10&0123456789&0,159&6&5\\
+ 11&0123456789\mathrm{A}&0,75&7&6
+\end{array}
+\]
+In the extension, take $f(101),f(119)$ as the next outputs. Their
+difference $18d$ is again coprime to $269$. For a prescribed set of
+selected inputs $J\subseteq\{0,269\}$, the table bounds $|R|$ for
+$R\subseteq I$ with $R\cup J$ free.
+\[
+\begin{array}{c|cc}
+ J&\text{all}&R\cap\{101,119\}=\varnothing\\ \hline
+ \varnothing&6&5\\
+ \{0\}&5&4\\
+ \{269\}&5&4\\
+ \{0,269\}&5&4
+\end{array}
+\]
+Both tables can be checked by the same enumeration. For an initial set
+use that set as $D$ and take $J=\varnothing$. For a layer put $D=I$ and
+use the indicated $J$. Run through all subsets $R$ of $D$ and discard
+$R$ if some $x<y<z$ in $R\cup J$ satisfy $x+z=2y$. Record the largest
+remaining $|R|$ and the largest for which $R$ misses both outputs.
+There are at most $2^{11}$ subsets per row.
+
+For a free subset of $W'$, count the selected points of $269W$ and then
+those of $f(I)$, so that shared points are counted once. If at least one
+input was selected, the two counts are at most $U(n)$ and $5$. Otherwise
+they are at most $U(n)-1$ and $6$. In each case avoiding both new outputs
+reduces the second bound by one. Since $U(n+9)=U(n)+5$, the required
+inequality follows by induction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:arithmetic}]
+Let $F$ satisfy the hypotheses, with $|F|=n>14$.
+Lemma~\ref{lem:real-bridge} and \eqref{eq:ground} on the ground $F$
+give
+\[
+             9h(F)-5n=4n-9\tau(E(F))\ge 3.
+\]
+Hence $h(F)\ge U(n)$. For the reverse bound, take the constructed set of
+order $n-9$ and extend it once. Lemma~\ref{lem:real-layer} gives an
+admissible set of order $n$ with a two-vertex cut. Every Sidon subset
+is free, so the construction bounds its size by $U(n)$.
+\end{proof}

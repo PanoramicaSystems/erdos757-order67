@@ -1,0 +1,72 @@
+\subsection{Sharpness at connectivity exactly three}
+\label{sec:connect3}
+
+\begin{proposition}\label{prop:connect3}
+For $n=23,32,41$, the minimum in Theorem~\ref{thm:arithmetic}
+is unchanged if one requires vertex connectivity exactly three.
+\end{proposition}
+
+\begin{proof}
+Take $S$ from the second row of Salavatov's Table~5~\cite{Sal}.
+Take $T_1,T_2,T_3$ from Turcotte's twelve-point census~\cite{Tur},
+at zero-based indices $24612,11108,11134$ in \texttt{realized\_n12.json.gz}.
+\[
+\begin{aligned}
+ S&=\{0,146,156,262,277,278,292,306,312,335,378,478,556,956\},\\
+ T_1&=\{0,132,243,245,264,283,349,358,433,434,486,623\},\\
+ T_2&=\{0,159,314,318,322,341,342,343,368,414,485,628\},\\
+ T_3&=\{0,176,340,352,364,399,402,405,424,446,552,680\}.
+\end{aligned}
+\]
+Glue affine copies along one progression at each step. The table gives
+the two sides $A,B$ of each union and their intersection $C$ in increasing
+order. Each row adds nine points.
+\[
+\begin{array}{@{}c|rl|l@{}}
+ A\cup B&A&B&C\\ \hline
+ W&243S&478T_1&(0,116154,232308)\\
+ Z&53W&30114T_2+6206830&(6206830,10994956,15783082)\\
+ Y&8Z&195741T_3+132046544&(132046544,166496960,200947376)
+\end{array}
+\]
+In each union count the distinct differences $b-a$ over the six pairs
+$a<b$ in each four-subset. The minimum is five in all three cases.
+Listing triples $a<b<c$ with $a+c=2b$ gives $21,30,39$
+progressions, respectively, all contained in one side or the other.
+Thus $C$ is a cut. Each of the four starting graphs remains connected
+after any deletion of at most two vertices. To check this, mark
+one surviving vertex and repeatedly mark the surviving neighbours of
+each marked vertex until no further change occurs.
+All survivors are marked in each of the $106$ tests for $S$ and
+$79$ for each $T_i$. At least one common vertex survives any such
+deletion in each union, so the unions inherit this connectivity.
+
+For $J\subseteq C$, let $b_A(J)$ be the cover number of the progressions
+in $A$ disjoint from $J$. Then
+\[
+ \tau(E(A\cup B))=\min_{J\subseteq C}\bigl(|J|+b_A(J)+b_B(J)\bigr).
+\]
+Indeed, take $J$ to be the intersection of a cover with $C$.
+The remaining cover points on the two sides are disjoint. Conversely,
+adjoin minimum covers of the two residual families to $J$.
+Indexing $C$ by $1,2,3$ in increasing order gives
+\[
+\begin{array}{cc|rrrrrrrr}
+ &J&\varnothing&1&2&3&12&13&23&123\\ \hline
+ W&b_A&6&5&5&5&4&4&4&3\\
+ &b_B&5&4&4&4&3&3&3&3\\ \hline
+ Z&b_A&9&8&8&9&7&8&8&7\\
+ &b_B&5&4&4&4&4&3&3&3\\ \hline
+ Y&b_A&13&12&12&12&11&12&12&11\\
+ &b_B&5&4&4&4&4&3&3&3
+\end{array}
+\]
+To reproduce any entry, start with the specified residual family $D$.
+Return zero for an empty family. Otherwise pick any $e\in D$ and return
+one plus the minimum of the recursive values on
+$\{f\in D:x\notin f\}$ over $x\in e$. This is exact since every cover
+meets $e$. The three minima for the unions are $9,13,17$.
+Lemma~\ref{lem:real-bridge} now gives $h(W)=14$, $h(Z)=19$, $h(Y)=24$,
+attaining the lower bounds of Theorem~\ref{thm:arithmetic}.
+The checks are in \texttt{checks/examples.py}. A second test, \texttt{checks/pair\_sums.py}, enumerates Sidon subsets of each starting block by pair sums. It maximizes the union size subject to agreement on overlaps and checks that a maximizing union is itself Sidon. This gives both an upper bound and a witness without computing any cover number.
+\end{proof}

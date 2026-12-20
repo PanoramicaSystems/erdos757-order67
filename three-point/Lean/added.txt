@@ -1,0 +1,15 @@
+OneBad
+TwoBad
+FixedCut
+SmallCut
+CutBound
+ThreeCost
+ThreeBad
+LeafPair
+NonEdge
+CapacityCut
+Route
+PairE
+NonadjCut
+LowSlack
+Consumer

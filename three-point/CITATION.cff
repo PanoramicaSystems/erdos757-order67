@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "When citing the result, include the theorem number and the commit used. See the paper for AI contributions and the third-party sources."
+title: "Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets"
+type: software
+authors:
+  - name: "Pan Arabica Systems"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/PanoramicaSystems/erdos757-order67"
+url: "https://github.com/PanoramicaSystems/erdos757-order67/tree/main/three-point"
+preferred-citation:
+  type: unpublished
+  title: "Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets"
+  authors:
+    - name: "Pan Arabica Systems"
+  year: 2026
+  version: "1"
+  url: "https://github.com/PanoramicaSystems/erdos757-order67/tree/main/three-point"
+  notes: "Preprint v1. Andre N. directed the project. AI research, formalization and writing by Ada Folio and OpenAI Codex."

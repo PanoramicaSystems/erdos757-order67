@@ -1,0 +1,353 @@
+\section{Degrees at the three pairs}
+\label{sec:three-pairs-degrees}
+
+Write the three pairs of the residual family $R$ as $uv,ab,cd$.
+Recall that $R$ has full support, gap two and slack eight. Write
+$n=v(R)$ and $t=\tau(R)$, so $n\ge16$ and $n\equiv7\pmod 9$.
+The six points are distinct and excluded, and the two points of
+each pair are nonadjacent. We shall use the obstruction
+\begin{equation}\label{eq:three-pair-cost}
+  |T|\ge t+2
+  \quad\text{for every cover $T$ of $R$ meeting all three pairs.}
+\end{equation}
+The reconstruction above gives a tight host of order $n+7$ from
+any residual family with these properties. We take the original
+host of least possible order. This choice will first be used in
+the proof concerning the neighbors of the six points.
+
+\paragraph{Peeling a leaf in the presence of a block.}
+In a family of gap two with at least two edges, removing a leaf
+and its edge preserves gap two and full support on the remaining
+ground. In particular two leaves cannot occur on the same edge.
+We also need a variant at gap three. Suppose an intact block with
+interior $I$ occurs in a family of gap three on more than nine
+points. A leaf is outside $I$ since every interior point has base
+degree at least two. Stripping the block gives gap two on more
+than two points and therefore full support. The leaf must retain
+its edge, so that edge misses $I$. Thus we may instead peel the
+leaf and its edge first, keeping the same block intact. We can
+repeat this argument as long as the order before each peel
+exceeds nine.
+
+\begin{lemma}\label{lem:three-pair-leaves}
+All six designated points are leaves of $R$.
+\end{lemma}
+\begin{proof}
+By symmetry consider $u$. Put $k=d_R(u)$ and $D=R-u$. Since $u$
+is excluded,
+\[
+   \tau(D)=t,\qquad g(D)=1+k,\qquad s(D)=5-k.
+\]
+No minimum cover of $D$ meets both $ab$ and $cd$, since adjoining
+$u$ would contradict~\eqref{eq:three-pair-cost}.
+
+Adjoin four fresh points $U,V,W,Z$ and the edges
+\[
+             UVW,\qquad Zab,\qquad Ucd,\qquad VZc .
+\]
+This preserves membership in $\cQ$. Indeed, peel the edges at
+$W,V,U,Z$ in that order. In reverse, each step adds a fresh leaf
+on a nonadjacent pair. In a cover of the extension, if the old
+part has size $t$ and misses $ab$, we need $Z$ and a point of
+$UVW$. If it misses $cd$, we need $U$ and one of $V,Z$. An old
+part of size at least $t+1$ still needs a point of $UVW$.
+The cover number thus increases by at least two. The leaf $W$
+forces positive slack, whence
+\[
+                  0<s_{\mathrm{new}}\le 5-k+16-18=3-k.
+\]
+It remains to exclude $k=2$.
+
+In this case the extension has gap three and slack one.
+It has an intact block by the slack-one result.
+Peeling the four fresh points as above leaves it intact in $D$,
+and $a,b,c,d$ are outside its interior $I$ since their new edges
+miss $I$. Strip the block in $D$ to obtain $K$. Then
+\[
+  g(K)=2,\qquad s(K)=3,\qquad \tau(K)=t-3.
+\]
+Every minimum cover of $K$ extends to a minimum cover of $D$,
+so none meets both $ab$ and $cd$.
+
+Write the edges at $u$ as $uP,uQ$, where $P,Q$ are disjoint
+pairs. If both miss $I$, the block is intact in $R$. Each interior
+point would then belong to a minimum cover of $R$, by stripping
+at slack eight and prescribing that point on restoration.
+The six excluded points would all be outside $I$. The block
+would therefore remain intact in the tight reconstruction, contrary
+to the requirement of at least eight edges meeting $I$.
+
+The two-contact rule now supplies distinct helpful points $p,q$
+on the remaining ground. A minimum cover of $K$ containing either
+one can cover the base and both lost edges with at most three
+additional points. This gives a minimum cover of $R$, so the
+original minimum cover of $K$ avoids all of $a,b,c,d$.
+
+Finally, adjoin six fresh points and the edges
+\[
+ \alpha\beta\gamma,\quad \delta\epsilon\phi,\quad
+ \alpha ab,\quad \beta cd,\quad \gamma\delta p,\quad \gamma\epsilon q .
+\]
+They peel at $\phi,\delta,\epsilon,\gamma,\alpha,\beta$ in that
+order. The reverse attachments are legal even if $p$ or $q$
+belongs to $ab$ or $cd$, since $p\ne q$ and neither designated
+pair is adjacent in $K$.
+
+If the old part of a cover is larger than a minimum, the two
+disjoint fresh triples require at least two more points.
+A minimum missing both pairs requires $\alpha,\beta$ and a point
+of $\delta\epsilon\phi$. A minimum meeting just $ab$ avoids $p,q$.
+In this case we need $\beta$ and either both $\delta,\epsilon$
+or $\gamma$ and a point of $\delta\epsilon\phi$. The case of $cd$
+alone is symmetric. The cover number increases by at least three,
+so the new slack is at most $3+24-27=0$, contradicting the leaf
+$\phi$.
+\end{proof}
+
+\paragraph{Avoiding a pencil.}
+If the three tips have degree at most one before a pencil is
+attached, the pencil misses the interior of every intact block
+in the union. To see this, in the first two base rows the interior
+points of degree three are respectively $3,4$ and $3,6$. In each
+case they are adjacent. In the third row the only interior degree
+above two is four. The hub has degree three with all neighbors
+of degree at most two, so it cannot be interior. In all three rows
+a base edge containing an exterior point contains an interior
+point of degree at least three. Thus no spoke can be a base edge.
+By intactness every spoke misses the interior, and the spokes
+contain all pencil points.
+
+\begin{lemma}\label{lem:three-pair-neighbors}
+The six leaf edges are pairwise disjoint and $n\ge25$.
+Every neighbor of $u$ or $v$ has degree two in $R$.
+\end{lemma}
+\begin{proof}
+Write $uxy$ for the edge at $u$. Now $D=R-u$ has gap two,
+slack four and cover number $t$. The five other leaves survive.
+Every point of $D$ is available. Indeed an excluded point would
+have degree one by the slack formula, and deleting it would give
+a tight ground with another leaf still present or isolated.
+This argument applies to any full-support family of slack four
+with at least two leaves.
+
+Put $j=d_D(x)\ge1$ and $N=D-x$. Then
+\[
+  g(N)=1+j,\qquad s(N)=10-j,\qquad \tau(N)=t-1.
+\]
+Adding $x$ to a minimum cover of $N$ covers $R$ at cost $t$.
+Consequently $v,a,b,c,d$ are excluded in $N$. An isolate would
+leave, upon removal, slack at most six with at least four excluded
+points, which is impossible. The five leaves therefore survive.
+In particular $x$ cannot belong to any of their edges. Applying
+this argument at each designated point and each of its two
+neighbors proves disjointness. Hence $n\ge18$, and the congruence
+gives $n\ge25$.
+
+Adjoin to $N$ a fresh leaf $\lambda$ on $cd$. The cover number
+rises to $t$ since $c,d$ are excluded. A minimum containing
+$\lambda$ restricts to a minimum of $N$, which misses $v,a$.
+A minimum containing $v,a$ but omitting $\lambda$ meets $cd$,
+so adding $x$ would violate~\eqref{eq:three-pair-cost}.
+The tips $v,a,\lambda$ are thus pairwise incompatible, and
+$va\lambda$ is absent. Attaching a pencil on them costs at least
+two further points. The leaf $b$ persists, so
+\[
+          0<s_{\mathrm{new}}\le 10-j+20-27=3-j .
+\]
+It remains to exclude $j=2$. Suppose it holds. The extension
+has gap three and slack one, hence an intact block. The three tips had degree one just before the attachment.
+By pencil avoidance and then peeling $\lambda$, the block is intact
+in $N$.
+
+Strip this block, with interior $I$, to obtain $M$. We have
+\[
+ v(M)=n-9\ge16,\qquad g(M)=2,\qquad s(M)=8,\qquad \tau(M)=t-4 .
+\]
+Here full support follows by gap two. The five leaves lie outside
+$I$ and retain their unique edges. They stay excluded by extension
+of minima. In particular none belongs to the base or to the two
+edges $xP,xQ$ of $D$ lost at $x$.
+
+At least one of $P,Q$ meets $I$. Otherwise, in the tight
+reconstruction from $R$ only $uxy$ could contribute an extra edge
+meeting $I$, which is insufficient. Choose a helpful point $r$ by
+the two-contact rule. It lies outside $I$ on the base or in
+$P\cup Q$, hence belongs to $M$ and differs from all five leaves.
+A minimum of $M$ through $r$ would extend to a cover of $D$ of
+size at most $t-1$. Thus $r$ is excluded. If $r,v$ were adjacent
+in $M$, then $M-v$ would have gap two and slack four, with at least
+four leaves. By the availability argument above, it would have a
+minimum through $r$. This would also cover the deleted edge, giving
+a minimum of $M$ through $r$, a contradiction.
+
+Use the new pairs $rv,ab,cd$ in $M$. Any cover meeting all three
+extends to a cover of $R$ meeting the original pairs. If it contains
+$v$, restore the block with three points and add $x$. Otherwise
+it contains $r$, so use its helpful completion in $D$ and add $u$.
+In either case the cost rises by at most four. By
+\eqref{eq:three-pair-cost} the cover of $M$ therefore has size at
+least $t-2=\tau(M)+2$. This gives a residual family of order $n-9$
+with all the required properties. Its reconstruction contradicts
+least host order. Thus $j=1$ and $d_R(x)=2$. The same argument
+applies to either neighbor at either end of $uv$.
+\end{proof}
+
+\section{Descent by nine points}
+\label{sec:descent-nine}
+
+Use the tight reconstruction from $R$ and denote it by $H^*$.
+It has the same order as the least host. We follow a sequence
+of leaf deletions below the pencil. The first failure of a
+degree-two condition will locate three consecutive edges where
+we can shorten the family.
+
+\subsection{Moving the attachment}
+
+We now use $b,c,d$ as local names, independently of the old pair
+labels. Write $A(b)$ for the \emph{frame}, the part above the
+current point $b$. It uses a private set $L$ disjoint from the lower family,
+a set $S$ of at least two reserved points, and $b$ outside
+$L\cup S$, with $L\cap S=\varnothing$. Initially the frame is the
+pencil, $L$ consists of its hub and rim, $b$ is the tip on the arm
+through $u,v$, and $S$ consists of the other two tips.
+
+To extend the frame, absorb a lower edge $bcV$, where $c,V$ are
+distinct and outside $L\cup S\cup\{b\}$. The new frame is
+$A(b)\cup\{bcV\}$ with current point $c$, private set
+$L\cup\{b\}$ and reserved set $S\cup\{V\}$. Each frame has
+$|L|$ edges, each meeting $L$, and support $L\cup S\cup\{b\}$.
+Changing the current point to a new value outside $L\cup S$
+changes just one edge. In particular, a cover of $A(W)$ either
+covers $A(b)$ or contains $W$ and covers $A(b)$ upon adding $b$.
+
+We record two properties for a lower family $F$ whose support
+avoids $L$.
+\begin{enumerate}
+\item If $F\in\cQ$ and no edge of $F$ at $b$ meets $S$, then
+$A(b)\cup F\in\cQ$. For the initial pencil this follows from
+absence of the triple of tips. In the extension step, suppose no
+lower edge at $c$ meets $S\cup\{V\}$. First adjoin $bcV$ as a
+fresh leaf at $b$, since $c,V$ are nonadjacent. Its only edge at
+$b$ misses $S$, so the old frame can be attached.
+\item If every point of $S\cup\{b\}$ has degree at most one in
+$F$, then an intact block of $A(b)\cup F$ lies in $F$ and its
+interior misses the support of $A(b)$. This holds initially by
+pencil avoidance. For the extension, apply the old assertion above
+$F\cup\{bcV\}$, where $b$ has degree one and the old reserved
+points still have degree at most one. In this lower family the
+block remains intact and $b$ is exterior. The points $b,c,V$ all
+have degree at most two there. The base rows therefore preclude
+$bcV$ as a base edge, and intactness forces it to miss the
+interior.
+\end{enumerate}
+In any such attachment yielding a family with no leaves, every tip
+of the original pencil must occur outside that pencil as well.
+Its other four points remain private to the pencil. Thus the
+pencil gives the required split whenever at least two other edges
+remain.
+
+\subsection{Locating the three edges}
+
+\begin{lemma}\label{lem:three-edge-window}
+There is a decomposition
+\[
+ H^*=A(b)\cup\{bcV,\,cdW,\,dyZ\}\cup G
+\]
+where $b,c,d,V,W,y,Z$ are distinct, $b,c,d$ are absent from $G$,
+and $G$ has gap two with $y,Z$ in its support. The points of
+$S\cup\{V,W\}$ are distinct leaves of $G$ with $V,W\notin S$.
+The set $S\cup\{V,W\}$ misses $\{b,c,d,y,Z\}$, and $L$ is disjoint from the support of the lower family $\{bcV,cdW,dyZ\}\cup G$. Moreover $d_G(y)\ge2$ and $V$ is still a leaf of $G-y$.
+\end{lemma}
+\begin{proof}
+At each step the lower family has gap two, and the current and
+reserved points are leaves. We maintain the following condition
+at the current point. Both its neighbors have degree two and,
+in the other edge at either neighbor, both further points have
+degree two. This holds initially in the family consisting of $R$
+and its three arms by the two degree lemmas.
+
+Peel the edge $bcV$ at $b$, choosing either neighbor as $c$.
+The points $c,V$ become leaves, and the reserved leaves survive.
+Each of the two neighbors of $c$ in its remaining edge has degree
+two, since by linearity neither belonged to $bcV$. If the full
+condition holds at $c$, extend the frame by $bcV$ and repeat.
+There is always more than one lower edge at a continuing step,
+since there are now at least four distinct leaves. The number of
+lower edges strictly decreases, so eventually the condition fails.
+
+At that step name the remaining edge of $c$ as $cdW$, choosing
+$d$ so that its other edge $dyZ$ has a point $y$ of degree
+different from two in the family just after the first peel.
+Peel $cdW$ at $c$, then $dyZ$ at $d$. The latter peel is possible
+since $d$ has become a leaf. After the first peel there are at least four leaves, including $c,V$ and the two original reserved points. At each further peel, by gap two, the other leaves survive
+and the other two points of the peeled edge stay supported. This
+gives the asserted distinctness and leaf properties in the
+remaining family $G$. By linearity $y$ was absent from $cdW$, so
+its degree just after the first peel was $d_G(y)+1$. This was
+at least two, hence at least three. The remaining edge at $V$
+cannot contain $y$, since both its other points had degree two
+before the first peel. Thus $V$ survives deletion of $y$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Put $k=d_G(y)\ge2$. Replace the displayed decomposition by
+\[
+                      J=A(W)\cup(G-y)
+\]
+on the ground $L\cup(\supp(G)\setminus\{y\})$. No edge of $G$
+at $W$ meets $S$, since $G$ has more than one edge and two leaves
+cannot share an edge at gap two. Thus $J\in\cQ$ by the first
+frame property. A cover of $J$ lifts to one of $H^*$ by adding
+$y$ and one other point. Add $c$ if the cover already meets every
+edge of $A(b)$. Otherwise the cover contains $W$, so add $b$.
+The ground loses $b,c,d,y$ and the number of edges drops by
+$k+3$. Consequently
+\[
+      g(J)=1+k,\qquad s(J)\le 18-12-(k+3)=3-k .
+\]
+The leaf $V$ remains, so $k=2$ and $s(J)=1$. There is an intact
+block. All points of $S\cup\{W\}$ have degree at most one below
+the frame, so the second frame property places the block in $G-y$
+with interior $I$ disjoint from $L\cup S\cup\{W\}$.
+
+Strip this block in $G-y$ and call the remainder $K$. The gap
+of $G-y$ is three, so that of $K$ is two. Its retained ground
+contains $S\cup\{V,W\}$, since $V$ is a leaf of $G-y$ and
+cannot be interior. There are at least four such points, hence
+$K$ has full support. In particular $V,W$ retain their unique
+edges of $G$ in $K$.
+
+Write the two edges of $G$ at $y$ as $yP,yQ$. At least one of
+$P,Q$ meets $I$. Otherwise in $H^*$ only $dyZ$ could meet $I$
+in addition to the six base edges, contradicting tightness.
+The two-contact rule gives distinct helpful points $p,q$ outside
+$I$ on the base or in $P\cup Q$. Both lie in $\supp(K)$, and
+neither is $V$ or $W$, since the edges of these two leaves survived
+in $K$.
+
+Let $f$ be the edge of $K$ at $W$. If one of $p,q$, say $p$,
+lies outside $f$, adjoin $cWp$ to $K$ with $c$ fresh. This is
+legal because $f$ is the only edge at $W$. Otherwise leave $K$
+unchanged, in which case $f=\{W,p,q\}$. In either case every
+cover contains $c$ or $W$ or a helpful point. Adjoin $bcV$ with
+$b$ fresh, which is legal since no edge at $c$ contains $V$.
+Then attach $A(b)$, since $bcV$ misses $S$. Call the result $H'$.
+
+Every cover of $H'$ extends to one of $H^*$ with at most four
+additional points. If it contains $c$ or $W$, add $y$ and three
+points covering the base. If it contains a helpful point, add $d$
+and the at most three points completing the base and the two
+edges $yP,yQ$. In both cases $cdW$ and $dyZ$ are covered.
+
+The retained ground has lost $d,y$ and the seven points of $I$.
+We removed $cdW,dyZ$, the two edges of $G$ at $y$ and the six
+base edges, and inserted at most one replacement edge. Thus the
+weight dropped by at least $36$. Since $H^*$ is tight and the
+cover number dropped by at most four, nonnegative slack forces
+equality throughout. The new ground has full support, the edge
+count has fallen by exactly nine and $H'$ is tight of gap two,
+hence connected. It has no leaves, and $K$ already has at least
+two edges, so the original pencil gives a split. Its host $H'$
+has order $n-2>14$, nine less than the original least order.
+This is the desired contradiction.
+\end{proof}

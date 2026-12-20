@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.04in,top=1in,bottom=1.04in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17374B}
+\definecolor{accent}{HTML}{07645E}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets},pdfauthor={Pan Arabica Systems},pdfsubject={Extremal combinatorics, transversal numbers and Sidon sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{ink}Three-point separators in tight linear triple systems}
+\fancyhead[R]{\footnotesize\color{ink}Pan Arabica Systems}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=5000\widowpenalty=5000
+\title{\vspace{-2.6em}\bfseries\color{ink}Three-point separators in tight linear triple systems\\[.3em]
+\large\mdseries and a sharp bound for Sidon subsets of $(4,5)$-sets}
+\author{\normalsize Pan Arabica Systems\\[.2em]\small Research direction by Andre N.\quad$\cdot$\quad AI research by Ada Folio and OpenAI Codex}
+\date{\small 20 December 2026\quad$\cdot$\quad Preprint v1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study equality in the transversal inequality $9\tau\le 3v+m$ for Liu's class of sparse linear triple systems. In a connected equality case on more than fourteen points, two parts of a partition of the edges, each of size at least two, cannot have exactly three points in common between their supports. We prove this by reducing a least counterexample to a smaller one with nine fewer points. Among nonempty connected equality cases of any order, the shadow graph has vertex connectivity four with one exception up to isomorphism, a known fourteen-point system with a unique three-vertex cut. Consequently, among $n$-point real $(4,5)$-sets with $n>14$ whose progression graph is disconnected or admits a vertex cut of size at most three, the minimum of the largest Sidon subset size is $\lceil(5n+3)/9\rceil$. Integer sets attain the bound. We formalize these results in Lean. Separate examples attain the minimum at connectivity exactly three for $n=23,32,41$.
+\end{abstract}
+
+\section{Introduction}
+A finite set $F$ of real numbers is a \emph{$(4,5)$-set}, or \emph{admissible}, if every four points of $F$ determine at least five distinct positive distances. Write $h(F)$ for the largest cardinality of a Sidon subset of $F$, one in which the sums of unordered pairs, including doubles, are distinct. Erd\H os problem 757 asks for the best universal lower bound on $h(F)/|F|$ for nonempty admissible sets. The finite problem asks what more one can say at each order.
+
+Ma and Tang~\cite{MT} reduce the problem to meeting three-term progressions by a small set of points. We use Liu's transversal theorem~\cite{Liu,LiuLean} and study the structure at equality. For a finite family $H$ of distinct triples put
+\[
+ \supp(H)=\bigcup_{e\in H}e,\qquad v(H)=|\supp(H)|,\qquad
+ m(H)=|H|.
+\]
+A \emph{cover} is a set of points meeting every edge, and $\tau(H)$ denotes its minimum size. We say that $H$ is connected if no partition into two nonempty edge families has disjoint supports. In the \emph{shadow graph}, vertices are adjacent if they lie on a common edge. We use the support as the vertex set unless a larger ground set is specified.
+
+The class $\cQ$ consists of linear triple systems, so two distinct edges meet in at most one point, satisfying both of the following conditions.
+\begin{enumerate}
+\item Every nonempty $D\subseteq H$ has $v(D)\ge m(D)+2$.
+\item Neither of the following families occurs as a subfamily under an injective relabeling. Juxtaposed labels denote an edge.
+\[
+\begin{array}{c|l}
+ F_7 &012,\ 034,\ 056,\ 135,\ 246\\
+ Q_8 &601,\ 712,\ 623,\ 734,\ 645,\ 750
+\end{array}
+\]
+\end{enumerate}
+Call $H\in\cQ$ \emph{tight} if $9\tau(H)=3v(H)+m(H)$.
+
+\begin{theorem}\label{thm:main}
+Let $H\in\cQ$ be connected and tight with $v(H)>14$. There is no partition $H=A\mathbin{\dot\cup}B$ with $|A|,|B|\ge2$ and
+\[
+        |\supp(A)\cap\supp(B)|=3.
+\]
+\end{theorem}
+
+We call a partition with these last two properties a \emph{three-point split}. It partitions the edges. The shared points need not lie on a common edge. A vertex cut in a graph is a set of vertices whose deletion leaves at least two nonempty components. We count the empty set as a cut of a disconnected graph with at least two vertices.
+
+\begin{theorem}\label{thm:class}
+The shadow graph on the support of a nonempty connected tight $H\in\cQ$ has vertex connectivity four, except when $H$ is isomorphic to the fourteen-point system $S_1$ of \eqref{eq:sone}. In that case the connectivity is three, the three-vertex cut is unique, and the three-point split is unique up to exchanging its sides.
+\end{theorem}
+
+For a set $F$ let its \emph{progression graph} join two points if they occur together in a three-term arithmetic progression of distinct elements of $F$. Its vertex set is all of $F$. In testing connectivity we form this graph once, so deleting the third point of a progression leaves the other two adjacent.
+
+\begin{theorem}\label{thm:arithmetic}
+For every integer $n>14$, among the admissible $n$-point real sets $F$ whose progression graph is disconnected or has a vertex cut of size at most three,
+\[
+              \min_F h(F)=\left\lceil\frac{5n+3}{9}\right\rceil .
+\]
+The minimum is attained by an integer set.
+\end{theorem}
+
+The order threshold is necessary. The integer realization of $S_1$ has connectivity three and $h=14-6=8$, whereas the displayed ceiling at $14$ is $9$. Above this threshold the improvement over $\lceil(5n+2)/9\rceil$ occurs precisely for $n\equiv5\pmod9$. For instance, a 32-point set in Theorem~\ref{thm:arithmetic} always contains a Sidon subset of size 19. We do not decide whether the same holds for every admissible 32-point set. The uniform construction uses a two-vertex cut. For $23,32,41$ points we give other examples in which every two-vertex deletion leaves the graph connected (Proposition~\ref{prop:connect3}).
+
+\subsection{Relation to previous work}
+Our two abstract inputs are the support inequality and Proposition~4 of Liu, in the form specified in Section~\ref{sec:tools}. We use the versions formalized in~\cite{LiuLean}, including the work of Gilson and Open Problems Lab. See also An~\cite{An} for work on the five-ninths result. Our results concern the structure of the equality cases and the finite bound under a separation hypothesis. They leave the universal constant unchanged.
+
+Open Problems Lab~\cite{OPL,ATOM} has investigated the stronger conjecture $T^*$ that all nonempty connected tight systems in $\cQ$ belong to the nine known fourteen-point types. The system $S_1$ is already present in that work and in the census literature~\cite{Tur,Sal}. We characterize it by its cut and treat arbitrarily large hosts. The stronger classification remains outside our result. At order $23$ the numerical guarantee $h\ge14$ is already known without any cut hypothesis~\cite{Tur,Sal}. In particular, the configuration in \cite[\S\S0--3]{ATOM} with hub of external degree zero is impossible in the stated host. Indeed, put the rim and its three spokes on one side. The rim points have degree two, the hub has no other incidence, and all three tips occur on the other side. That side has at least two edges since it contains no edge consisting of the three tips. This is exactly a three-point split, so Theorem~\ref{thm:main} applies before the five cases there are distinguished.
+
+The formula in Theorem~\ref{thm:arithmetic} already occurs in the analysis by wearewell124578~\cite{Chain} of subsets of the eleven-point chain of the anonymous contributor 7bkzb8~\cite{Anon}. We adapt that construction for sharpness. The lower bound here requires only a cut condition, with no prescribed decomposition into blocks. For another transversal inequality and a related analysis of small separations see Davis and collaborators~\cite{Davis}. Budnitz~\cite{Bud} studies related chains, overlapping blocks and branches under different local hypotheses.
+
+\subsection{Proof strategy and contributions}
+The key step starts with a least counterexample to Theorem~\ref{thm:main}. On removing a small part of its split we obtain three pairs of points avoided by all minimum covers of a residual family. A cover meeting all three pairs costs at least two extra points. One can rebuild a counterexample from \emph{any} residual family with the required properties. This permits descent even though the rebuilding operation need not recover the original system up to isomorphism.
+
+Andre N.\ directed the research programme at Pan Arabica Systems. Ada Folio is its AI research assistant. OpenAI Codex and Ada Folio were used extensively for the mathematics, including proof discovery, the reduction and descent, formalization, computational checks, literature review and writing. Model-generated proof steps were subjected to further AI review and machine checks. We distinguish the statements formalized in Lean from additional arguments in the text in Section~\ref{sec:verification}. This preprint has not undergone independent human peer review.
+
+\input{tools}
+\input{split}
+\input{descent}
+\input{endpoint}
+\input{real}
+\input{consequences}
+\input{verification}
+\input{references}
+\end{document}

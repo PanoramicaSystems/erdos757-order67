@@ -1,0 +1,20 @@
+\section{Equality examples and the remaining obstruction}
+\input{connect}
+\subsection{A finite search criterion}
+The same argument restricts any possible failure beyond the cut hypothesis. We include the diameter bound to make the search space explicit. It uses the midpoint rigidity argument in \cite{TurRigid,Shin}.
+
+\begin{corollary}\label{cor:rigid}
+Suppose $F$ is an admissible set of order $n>14$ with $9h(F)<5n+3$.
+Then $n\equiv5\pmod9$, $9h(F)=5n+2$, and the progression graph has vertex connectivity exactly four. Each interior point is the midpoint of a unique progression. Up to a positive affine transformation, $F$ has integer coordinates in $[0,2^{n-2}]$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:real-bridge} the defect $4n-9\tau(E(F))$ is $9h(F)-5n$. Its three summands at the end of Section~\ref{sec:endpoint} force the value two, full support, $n-2$ edges and tightness. The congruence follows, as does connectedness by the support condition. Apply Theorem~\ref{thm:class}. Distinct progressions cannot have the same midpoint, since their four endpoints would have equal pair sums. Thus the $n-2$ interior points all occur as midpoints.
+
+Number the points in increasing order and normalize the extremes to $0$ and $1$. For each interior index $i$ write $2x_i=x_{\ell_i}+x_{r_i}$, with $\ell_i<i<r_i$. The matrix $B$ on the interior variables has row
+\[
+      (e_i-e_{\ell_i})+(e_i-e_{r_i}),
+\]
+where the two extreme basis vectors stand for zero. Expand the determinant by multilinearity in the rows, choosing an arrow from each interior point to one of its two prescribed neighbours. A directed cycle gives determinant zero by summing its rows. Otherwise simultaneous row and column permutations in a topological ordering give a triangular matrix with diagonal one. Choosing all left arrows contributes one. Thus $1\le\det B\le2^{n-2}$. The right-hand side is integral, so scaling by $\det B$ gives the assertion by Cramer's rule.
+\end{proof}
+
+In particular a 32-point counterexample to the unrestricted guarantee of 19 would have $h=18$. It would give a four-connected progression graph with 30 progressions and an integer realization of diameter at most $2^{30}$. The corollary does not decide whether such a set exists.

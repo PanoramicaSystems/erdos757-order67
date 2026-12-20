@@ -1,0 +1,85 @@
+\section{Covers, blocks and small amounts of slack}\label{sec:tools}
+
+\subsection{Counting after deletion}
+We distinguish the ground $V$ from the support, since the removal of edges can isolate vertices. For $E\in\cQ$ on a ground $V\supseteq\supp(E)$ define the \emph{gap} and the \emph{slack} by
+\[
+        g=|V|-m(E),\qquad s=3|V|+m(E)-9\tau(E).
+\]
+Call $3|V|+m(E)$ the weight. We take $V=\supp(E)$ initially. Deleting a point $x$ removes $x$ and all edges containing it. Removing an edge alone leaves the ground fixed. An isolated point contributes one to the gap and three to the slack. By Liu's support inequality
+\begin{equation}\label{eq:liu}
+               9\tau(E)\le 3v(E)+m(E)
+\end{equation}
+the slack is nonnegative. In particular $s<3$ implies full support. Sparsity also forces full support when $g=2$ and $|V|>2$. Every nonempty system with $g\le3$ is connected, since two nonempty components on disjoint supports require gap at least four.
+
+The degree of a point counts its incident edges. A leaf has degree one. Two distinct points are adjacent if they occur in a common triple. We call a minimum cover a \emph{minimum} when the family is clear. A point is \emph{available} if it belongs to some minimum and \emph{excluded} otherwise. Two points are \emph{compatible} if some minimum contains both. For a point of degree $d$, restoring the point to a cover after deletion increases its size by one. Hence deletion decreases $\tau$ by one exactly for available points, and the new slack is respectively $s+6-d$ or $s-3-d$ according as the point is available or excluded.
+
+The class $\cQ$ is hereditary under taking edge subfamilies. We will often attach an edge on two distinct nonadjacent points and a fresh point. Linearity holds by nonadjacency. Selections involving the new edge and at least one old edge gain a point for the new edge, as required by sparsity. Neither forbidden configuration can use the new point, as each has minimum degree at least two. This argument also permits adding several edges in succession whenever they can be peeled in reverse order in this manner.
+
+\subsection{The two inputs and local cover tests}
+Our second input is a specialization of Liu's Proposition~4 \cite{Liu,LiuLean}. We state the details since we will use this proposition also at positive slack. A \emph{base} is a copy of one of the following six-edge families. Its ends are $1,2$, its interior $I$ consists of labels $3,\ldots,9$, and its row specifies its type.
+\begin{equation}\label{eq:blocks}
+\begin{array}{c|cccccc}
+1&134&235&367&468&479&589\\
+2&134&235&367&468&569&789\\
+3&183&284&856&879&357&469
+\end{array}
+\end{equation}
+Call the block \emph{intact} when only the six base edges meet $I$. The credit of $I$ in $E$ is $\max\{0,18-\sum_{i\in I} d_E(i)\}$. Let $L$ be the maximum total credit over all collections of pairwise disjoint interiors of embedded bases, including the empty collection. The base itself uses sixteen interior incidences. Thus positive credit implies that at most seven edges meet $I$.
+
+For a nonempty connected $E\in\cQ$ on its support such that deletion of any edge decreases $\tau$, the part of Proposition~4 we need is the following alternative.
+\begin{equation}\label{eq:prop4}
+ 2(g-s)-L\le2 \qquad\text{or}\qquad
+ \left\{\begin{array}{l}
+ g-s=2,\quad L=0,\\
+ \text{every two supported points are compatible.}
+ \end{array}\right.
+\end{equation}
+Indeed, all the triples here are ordinary in Liu's terminology, so his potential is $9\tau-2v-2m=g-s$. We use \eqref{eq:liu} and \eqref{eq:prop4} as prior results. Both proofs are included as dependencies of the Lean theorem.
+
+Three interior points suffice to cover a base through any prescribed interior point. With both ends selected, two more interior points suffice. With one end selected, the following table describes the possible completions by three interior points. For each row, end $e$ and prescribed $j$, the entry is the set of $k$ for which no such completion contains both $j$ and $k$. A dash means the empty set.
+\begin{equation}\label{eq:port}
+\begin{array}{cc|ccccccc}
+ \text{row} & e\backslash j &3&4&5&6&7&8&9\\\hline
+ 1&1&-&-&-&8&9&6&7\\
+ 1&2&-&-&89&7&6&5&5\\
+ 2&1&-&68&-&4&9&4&7\\
+ 2&2&-&-&69&5&8&7&5\\
+ 3&1&57&-&3&9&3&-&6\\
+ 3&2&-&69&7&4&5&-&4
+\end{array}
+\end{equation}
+For a direct check, take each of the $\binom73$ interior triples $T$ and, for the chosen end set $J$, retain it if every edge of the row meets $J\cup T$. Cross out all pairs in each retained $T$. For $J=\varnothing$ the retained triples cover the interior by their union. For $J=\{1,2\}$ run the same test with pairs in place of triples. The table shows in particular that for any two interior points some choice of end permits a completion containing both.
+
+\paragraph{Stripping.}
+Delete the seven interior points of an intact block and the six base edges. This lowers the weight by 27 and the gap by one. At slack at most eight the cover number drops by exactly three. A smaller drop violates \eqref{eq:liu} and a larger one is impossible since three points restore the base. Slack is unchanged. Every minimum of the remainder extends to a minimum with any prescribed interior point. Thus exclusions outside $I$ persist.
+
+\begin{lemma}\label{lem:tight}
+In every tight family, every two supported points are compatible and at least eight edges meet the interior of any embedded base. There are no leaves. A connected nonempty tight family has gap two on its support.
+\end{lemma}
+\begin{proof}
+Induct on the number of edges, starting with the empty family. If seven edges meet a base interior, prescribe a contact with the seventh edge in a three-point cover of the base. Deleting the interior then loses weight 28 and lowers $\tau$ by at most three, impossible. If only six meet it, stripping leaves a tight family on the remaining ground, so both ends are supported. By induction a minimum contains both ends. Two further points restore the block, contrary to the drop of three. This proves the incidence assertion and gives $L=0$.
+
+For a disconnected family the components are tight by additivity of the cover number and nonnegativity of slack. Induction in the components gives the pair assertion, since a minimum can be chosen through any one requested point as well. In the connected case removing an edge while keeping its ground lowers $\tau$ by \eqref{eq:liu}. Apply \eqref{eq:prop4}. Since $s=L=0$ and $g\ge2$, the second alternative holds. Finally a leaf and a neighbor cannot belong to a minimum together, since the leaf could be omitted.
+\end{proof}
+
+\begin{lemma}\label{lem:bad}
+On the retained ground one excluded supported point requires slack at least four. Two distinct excluded points require slack at least six, or seven if adjacent. Three distinct excluded points require at least seven.
+\end{lemma}
+\begin{proof}
+The first assertion follows by deleting the point. An excluded isolate costs three. For two nonadjacent exclusions attach a fresh leaf on their pair. An old minimum misses both, so the cost rises by one, and the slack falls by five. The extension has a leaf, so its slack is positive by Lemma~\ref{lem:tight}. For adjacent exclusions remove their common edge. If this lowered the optimum, restoring either point would give a minimum through it. Thus the optimum stays fixed, and each point remains excluded since a minimum through it would already cover the removed edge. Apply the nonadjacent bound in the remaining system, where the slack has fallen by one.
+
+For three exclusions it now suffices to consider pairwise nonadjacent $x,y,z$. Following the construction in Liu's proof of Lemma~11 \cite[\S8]{Liu}, attach $axy,bxz,tab$ with $a,b,t$ fresh. At least one fresh point is needed for $tab$, and if the old part is a minimum then both $a,b$ are needed. The increase is two, attainable by adding $a,b$. Hence slack drops by six. The new leaf again gives strict positivity. These arguments allow isolated labels since all attachments are on the specified ground.
+\end{proof}
+
+\begin{lemma}\label{lem:intact}
+A connected family on a ground of gap at least three, slack one and with a leaf contains an intact block. Every leaf edge misses its interior.
+\end{lemma}
+\begin{proof}
+Full support follows from slack one. If removing an edge did not reduce $\tau$, the result would be tight on the retained ground with a leaf or an isolate. Thus \eqref{eq:prop4} applies. A leaf rules out pair compatibility, and $2(g-s)\ge4$, so $L>0$. Choose a base of positive credit. If a seventh edge meets the interior, prescribing one of its interior points covers all seven edges at cost three. Deleting the interior leaves slack at most $1-28+27=0$. A leaf is exterior since each interior point has base degree at least two. It therefore survives as a leaf or an isolate, a contradiction. The block is intact. Stripping preserves slack one, so it cannot isolate any leaf.
+\end{proof}
+
+\paragraph{The slack-six case.}
+Suppose $x,y$ are distinct excluded points on a ground of slack six and gap at least three. The points are nonadjacent, and all other labels are available. Add a fresh leaf $t$ on $xy$. The resulting slack is one and the gap is unchanged. If the extension is connected, Lemma~\ref{lem:intact} gives a block avoiding $txy$. The leaf $t$ cannot be an end of the base since its only edge misses the interior. Thus the block is intact in the old family as well, with $x,y$ outside its interior. Strip it there. The points $x,y$ remain the only exclusions. If just one end were available, take a minimum through that end, add the excluded end, and restore the base with two further points. This gives an old minimum through an excluded point. Hence the ends are either both available or precisely $x,y$.
+
+\paragraph{The two-contact rule.}
+Consider a base and two other edges through a point outside its nine labels. Let their remaining pairs be $P,Q$, necessarily disjoint, with at least one pair meeting $I$. Among the ends and $P\cup Q$ there are two distinct points outside $I$ with the following property. After selecting either one, at most three further points suffice to meet both pairs and cover the base. We call such a point \emph{helpful}. If one pair misses $I$, either of its points works by prescribing a point of the other pair. If both pairs are mixed, their exterior points work. Otherwise assume $P\subset I$ and take $j\in Q\cap I$. For either end $e$ the entry at $j$ in \eqref{eq:port} is contained in a single base edge. It cannot contain both points of $P$ by linearity. Prescribe $j$ and a permitted point of $P$. Thus both ends are helpful.
