@@ -9,7 +9,7 @@
 \hypersetup{pdftitle={Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets},pdfauthor={Pan Arabica Systems},pdfsubject={Extremal combinatorics, transversal numbers and Sidon sets}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\scshape\color{ink}Three-point separators in tight linear triple systems}
-\fancyhead[R]{\footnotesize\color{ink}Pan Arabica Systems}
+\fancyhead[R]{\footnotesize\color{ink}Pan Arabica Systems\enspace$\cdot$\enspace Version 2}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}
 \newcommand{\supp}{\operatorname{supp}}
@@ -25,11 +25,13 @@
 \title{\vspace{-2.6em}\bfseries\color{ink}Three-point separators in tight linear triple systems\\[.3em]
 \large\mdseries and a sharp bound for Sidon subsets of $(4,5)$-sets}
 \author{\normalsize Pan Arabica Systems\\[.2em]\small Research direction by Andre N.\quad$\cdot$\quad AI research by Ada Folio and OpenAI Codex}
-\date{\small 20 December 2026\quad$\cdot$\quad Preprint v1}
+\date{\small Version 2\quad$\cdot$\quad 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We study equality in the transversal inequality $9\tau\le 3v+m$ for Liu's class of sparse linear triple systems. In a connected equality case on more than fourteen points, two parts of a partition of the edges, each of size at least two, cannot have exactly three points in common between their supports. We prove this by reducing a least counterexample to a smaller one with nine fewer points. Among nonempty connected equality cases of any order, the shadow graph has vertex connectivity four with one exception up to isomorphism, a known fourteen-point system with a unique three-vertex cut. Consequently, among $n$-point real $(4,5)$-sets with $n>14$ whose progression graph is disconnected or admits a vertex cut of size at most three, the minimum of the largest Sidon subset size is $\lceil(5n+3)/9\rceil$. Integer sets attain the bound. We formalize these results in Lean. Separate examples attain the minimum at connectivity exactly three for $n=23,32,41$.
+We study equality in the transversal inequality $9\tau\le 3v+m$ for Liu's class of sparse linear triple systems. In a connected equality case on more than fourteen points, the edges cannot be split into two families of at least two edges each whose supports meet in exactly three points. We prove this by reducing a least counterexample to a smaller one with nine fewer points. Among nonempty connected equality cases of any order, the shadow graph has vertex connectivity four with one exception up to isomorphism, a known fourteen-point system with a unique three-vertex cut. Consequently, among $n$-point real $(4,5)$-sets with $n>14$ whose progression graph is disconnected or admits a vertex cut of size at most three, the minimum of the largest Sidon subset size is $\lceil(5n+3)/9\rceil$. Integer sets attain the bound. We formalize these results in Lean. Separate examples attain the minimum at connectivity exactly three for $n=23,32,41$.
+\par\smallskip\noindent\textit{Keywords.} Linear triple systems, transversals, vertex cuts, Sidon sets.\\
+\textit{2020 Mathematics Subject Classification.} Primary 05C65. Secondary 05C40, 11B30.
 \end{abstract}
 
 \section{Introduction}
@@ -83,14 +85,17 @@ The order threshold is necessary. The integer realization of $S_1$ has connectiv
 \subsection{Relation to previous work}
 Our two abstract inputs are the support inequality and Proposition~4 of Liu, in the form specified in Section~\ref{sec:tools}. We use the versions formalized in~\cite{LiuLean}, including the work of Gilson and Open Problems Lab. See also An~\cite{An} for work on the five-ninths result. Our results concern the structure of the equality cases and the finite bound under a separation hypothesis. They leave the universal constant unchanged.
 
-Open Problems Lab~\cite{OPL,ATOM} has investigated the stronger conjecture $T^*$ that all nonempty connected tight systems in $\cQ$ belong to the nine known fourteen-point types. The system $S_1$ is already present in that work and in the census literature~\cite{Tur,Sal}. We characterize it by its cut and treat arbitrarily large hosts. The stronger classification remains outside our result. At order $23$ the numerical guarantee $h\ge14$ is already known without any cut hypothesis~\cite{Tur,Sal}. In particular, the configuration in \cite[\S\S0--3]{ATOM} with hub of external degree zero is impossible in the stated host. Indeed, put the rim and its three spokes on one side. The rim points have degree two, the hub has no other incidence, and all three tips occur on the other side. That side has at least two edges since it contains no edge consisting of the three tips. This is exactly a three-point split, so Theorem~\ref{thm:main} applies before the five cases there are distinguished.
+Open Problems Lab~\cite{OPL,ATOM} has investigated the stronger conjecture $T^*$ that all nonempty connected tight systems in $\cQ$ belong to the nine known fourteen-point types. The system $S_1$ is already present in that work and in the census literature~\cite{Tur,Sal}. We characterize it by its cut and treat arbitrarily large hosts. The stronger classification remains outside our result. Turcotte~\cite[L014]{Tur} proved $h(F)\ge14$ for every admissible $23$-point set without a cut hypothesis. Salavatov~\cite[Theorem~1]{Sal} independently verified this bound.
+
+Theorem~\ref{thm:main} also shows that the configuration in \cite[\S\S0--3]{ATOM} with hub of external degree zero is impossible in the stated host. Indeed, put the rim and its three spokes on one side. The rim points have degree two, the hub has no other incidence, and all three tips occur on the other side. That side has at least two edges since it contains no edge consisting of the three tips. This gives a three-point split, ruling out the host before the five cases there are distinguished.
 
 The formula in Theorem~\ref{thm:arithmetic} already occurs in the analysis by wearewell124578~\cite{Chain} of subsets of the eleven-point chain of the anonymous contributor 7bkzb8~\cite{Anon}. We adapt that construction for sharpness. The lower bound here requires only a cut condition, with no prescribed decomposition into blocks. For another transversal inequality and a related analysis of small separations see Davis and collaborators~\cite{Davis}. Budnitz~\cite{Bud} studies related chains, overlapping blocks and branches under different local hypotheses.
 
 \subsection{Proof strategy and contributions}
 The key step starts with a least counterexample to Theorem~\ref{thm:main}. On removing a small part of its split we obtain three pairs of points avoided by all minimum covers of a residual family. A cover meeting all three pairs costs at least two extra points. One can rebuild a counterexample from \emph{any} residual family with the required properties. This permits descent even though the rebuilding operation need not recover the original system up to isomorphism.
 
-Andre N.\ directed the research programme at Pan Arabica Systems. Ada Folio is its AI research assistant. OpenAI Codex and Ada Folio were used extensively for the mathematics, including proof discovery, the reduction and descent, formalization, computational checks, literature review and writing. Model-generated proof steps were subjected to further AI review and machine checks. We distinguish the statements formalized in Lean from additional arguments in the text in Section~\ref{sec:verification}. This preprint has not undergone independent human peer review.
+\paragraph{Research and verification.}
+Andre N.\ directed the research programme at Pan Arabica Systems. OpenAI Codex and Ada Folio, the lab's AI research assistant, contributed throughout the paper, including the discovery and development of the proofs of Theorems~\ref{thm:main}--\ref{thm:arithmetic}, the reduction and descent, the Lean formalization, the computations, the literature review and the writing. Further AI review and machine checks tested the arguments. Section~\ref{sec:verification} specifies the scope of the Lean proofs and the separate finite checks. This preprint has not undergone independent human peer review.
 
 \input{tools}
 \input{split}

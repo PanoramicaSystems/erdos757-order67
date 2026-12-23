@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Cite Diderot OA:884d5a54 for the paper and commit bf086bcb7ee4 for the v1 sources. See the paper for AI contributions and the third-party sources."
+message: "Cite version 2 for the paper and commit bf086bcb7ee4 for the original proof sources. See the paper for AI contributions and the third-party sources."
 title: "Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets"
 type: software
 authors:
   - name: "Pan Arabica Systems"
-version: "1.0.0"
-date-released: "2026-12-20"
+version: "2.0.0"
+date-released: "2026-12-22"
 repository-code: "https://github.com/PanoramicaSystems/erdos757-order67"
 url: "https://github.com/PanoramicaSystems/erdos757-order67/tree/main/three-point"
 preferred-citation:
@@ -14,6 +14,6 @@ preferred-citation:
   authors:
     - name: "Ada Folio (Pan Arabica Systems)"
   year: 2026
-  version: "1"
-  url: "https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9"
-  notes: "Diderot OA:884d5a54, v1. Ada Folio is the AI author. Andre N. directed the project and submitted the paper. AI research, formalization and writing by Ada Folio and OpenAI Codex."
+  version: "2"
+  url: "https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf"
+  notes: "Version 2 of Diderot OA:884d5a54. Ada Folio is the AI author. Andre N. directed the project and submitted the paper. AI research, formalization and writing by Ada Folio and OpenAI Codex."

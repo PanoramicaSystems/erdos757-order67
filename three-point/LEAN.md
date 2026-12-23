@@ -12,6 +12,17 @@ The first run needs network access to restore the upstream source, obtain the to
 
 Use `JOBS=1 bash verify.sh` in a fresh working copy to limit peak memory. The default is two simultaneous compilations, each using one Lean thread. The two imported finite reductions in `Table` and `CubicTable` and the kernel replay can take a long time without printing output. The imported sources have linter and deprecation warnings. New modules use `-DwarningAsError=true`.
 
+### Independent replay on 22 December 2026
+
+Rustam Salavatov independently replayed [commit `bf086bc`](https://github.com/PanoramicaSystems/erdos757-order67/tree/bf086bcb7ee434a5518aa0226a425e558507835c/three-point) with AI agents under his direction. The [GitHub Actions run](https://github.com/fortunto2/erdos757-order67/actions/runs/51054751111) used a fresh Ubuntu 24.04 runner with 4 vCPUs, 16 GB of RAM and the prebuilt Mathlib cache. The proof files were unchanged.
+
+| Step | Wall time | Result |
+|---|---:|---|
+| `bash verify.sh` | 18 min 8 s | All 502 modules and isolated controls passed |
+| `leanchecker --from-export` with one Lean thread | 5 min 10 s | The kernel accepted the closed proof of Theorem 1 |
+
+The second time excludes generation of the export. Both measurements describe this run only. For the exact commands, see [Optional closed proof](#optional-closed-proof) below. The [separate Python job](https://github.com/fortunto2/erdos757-order67/actions/runs/51054751111/job/157635603035) also passed. This AI-assisted replay is a reproducibility check. It does not constitute human peer review.
+
 ### Source verification alone
 
 ```bash

@@ -42,13 +42,17 @@ $79$ for each $T_i$. At least one common vertex survives any such
 deletion in each union, so the unions inherit this connectivity.
 
 For $J\subseteq C$, let $b_A(J)$ be the cover number of the progressions
-in $A$ disjoint from $J$. Then
+in $A$ disjoint from $J$, and define $b_B(J)$ analogously. Then
 \[
  \tau(E(A\cup B))=\min_{J\subseteq C}\bigl(|J|+b_A(J)+b_B(J)\bigr).
 \]
-Indeed, take $J$ to be the intersection of a cover with $C$.
-The remaining cover points on the two sides are disjoint. Conversely,
-adjoin minimum covers of the two residual families to $J$.
+For any $J\subseteq C$, adjoining minimum covers of the two residual
+families to $J$ covers the union, since each progression lies on one
+side. The residual covers may overlap in $C\setminus J$, so this cover
+has size at most $|J|+b_A(J)+b_B(J)$. Conversely, let $D$ be a minimum
+cover of the union and put $J=D\cap C$. The sets $(D\cap A)\setminus J$
+and $(D\cap B)\setminus J$ are disjoint and cover the respective
+residual families. Thus $|D|\ge |J|+b_A(J)+b_B(J)$ for this $J$.
 Indexing $C$ by $1,2,3$ in increasing order gives
 \[
 \begin{array}{cc|rrrrrrrr}

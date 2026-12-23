@@ -1,11 +1,15 @@
 \section{The exceptional system and vertex connectivity}
 \label{sec:endpoint}
 
-We determine the equality cases that admit a three-point split. The
-example that occurs in the proof is among the fourteen-point types
-studied by Turcotte and Salavatov \cite{Tur,Sal}. It also occurs in the
-pencil analysis of Open Problems Lab \cite{OPL,ATOM}. We will not need
-an enumeration of these types.
+We determine the equality cases that admit a three-point split.
+Turcotte~\cite[L007]{Tur} proved that every admissible fourteen-point
+set with $h=8$ has exactly twelve three-term progressions.
+His classification into nine isomorphism types of progression hypergraphs
+\cite[L014, C5(c)]{Tur} is conditional on the completeness of his census L004.
+Salavatov~\cite[Theorem~7 and Table~5]{Sal} independently verified the
+classification and gave an integer realization of each type.
+The system $S_1$ also occurs in the pencil analysis of Open Problems
+Lab~\cite{OPL,ATOM}. Our proof does not use the enumeration.
 
 \subsection{Reduction to two pairs}
 
@@ -42,9 +46,11 @@ contains two tips. If all three were leaves, their edges would be
 distinct, since deleting an edge containing two leaves would violate
 sparsity. Peeling them leaves a family $R$ of five edges supported
 on all seven remaining points, again by sparsity.
-Liu's bound gives $\tau(R)\le2$, while a cover of size at most one
-could be extended by all three tips to a cover of $B$ of size at most
-four, impossible. Hence $\tau(R)=2$ and its slack is eight. As in the
+Liu's bound gives $\tau(R)\le2$. If $R$ had a cover of size at most
+one, adjoining all three tips would give a cover of $B$ of size at most
+four. Fewer than four points would contradict $\tau(B)=4$. Exactly four
+would give a minimum cover containing all three tips, contrary to their
+pairwise incompatibility. Hence $\tau(R)=2$ and its slack is eight. As in the
 residual argument, a minimum of $R$ avoids each of the three pairs left
 by the peeled edges, since otherwise adding the other two tips suffices.
 If two pairs shared a point $u$, deleting this excluded point would leave

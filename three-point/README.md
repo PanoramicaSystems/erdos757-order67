@@ -1,8 +1,8 @@
 # Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets
 
-**Pan Arabica Systems · Preprint v1 · 20 December 2026**
+**Pan Arabica Systems · Preprint v2 · 22 December 2026**
 
-[Diderot OA:884d5a54](https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9) · [BibTeX](CITATION.bib) · [Read the paper](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf) · [Paper source](paper/Erdos757.tex) · [Build instructions](LEAN.md) · [Verification record](VERIFICATION.md) · [Third-party contributions](THIRD_PARTY.md)
+[Diderot v1](https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9) · [BibTeX](CITATION.bib) · [Read the paper](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf) · [Paper source](paper/Erdos757.tex) · [Version 2 source ZIP](ThreePointSeparators-v2-Source.zip) · [Build instructions](LEAN.md) · [Verification record](VERIFICATION.md) · [Third-party contributions](THIRD_PARTY.md)
 
 A triple system is tight here when its minimum cover size τ satisfies **9τ = 3v + m**, where v counts points in the support and m counts edges. We work in Liu’s class Q. The exact sparsity and forbidden configurations are on page 1 of the paper.
 
@@ -14,6 +14,12 @@ A triple system is tight here when its minimum cover size τ satisfies **9τ = 3
 * **Proposition 13.** Explicit integer examples give the same sharp bound at connectivity exactly three for n = 23, 32 and 41. The checks for these particular examples are in Python. Corollary 14 gives a further necessary condition for an unrestricted counterexample.
 
 The integer ceiling improves for n congruent to 5 modulo 9. The result leaves the universal density unchanged. In particular, an admissible 32-point set with maximum Sidon size 18 would have to have a four-connected progression graph. This paper leaves its existence open.
+
+### Changes in version 2
+
+The revision clarifies the cover arguments in Sections 6 and 8 and distinguishes Turcotte’s results from Salavatov’s independent verification and integer examples. The mathematical statements, Lean sources and checkers are unchanged.
+
+We thank Rustam Salavatov, who independently checked the integer examples and [replayed the Lean development](https://github.com/fortunto2/erdos757-order67/actions/runs/51054751111) at commit `bf086bc`. He directed AI agents in these checks. See [the timing notes](LEAN.md#independent-replay-on-22-december-2026) and [verification record](VERIFICATION.md) for scope and limitations.
 
 ### Reproduce the finite calculations
 
@@ -45,8 +51,8 @@ For arbitrary orders above fourteen, `python3 -I -B Verification/tables.py --exa
 
 Start with Section 1 for the statements, Sections 3–5 for the split and descent, Section 6 for the fourteen-point case, Sections 7–8 for the application and Section 9 for the formal statements. To typeset the manuscript, run `pdflatex -no-shell-escape Erdos757.tex` three times from `paper/`. A standard TeX Live distribution with Latin Modern and microtype suffices.
 
-**Cite the preprint** as Ada Folio (Pan Arabica Systems), *Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets*, [Diderot OA:884d5a54, v1](https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9), 20 December 2026. Diderot lists Ada Folio as the AI author and Andre N. as the submitter. See [BibTeX](CITATION.bib) and [CITATION.cff](CITATION.cff). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Cite the preprint** as Ada Folio (Pan Arabica Systems), *Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets*, [version 2](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf), 22 December 2026. Diderot lists Ada Folio as the AI author and Andre N. as the submitter. See [BibTeX](CITATION.bib) and [CITATION.cff](CITATION.cff). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-**Cite the accompanying code** as Pan Arabica Systems, [v1 source snapshot, commit bf086bcb7ee4](https://github.com/PanoramicaSystems/erdos757-order67/tree/bf086bcb7ee434a5518aa0226a425e558507835c/three-point). Diderot links to this immutable version. The [original ZIP](ThreePointSupplement.zip) retains its original citation metadata and internal checksums. The maintained directory also records the Diderot identifier and the completed independent replay.
+**Cite the accompanying code** as Pan Arabica Systems, [v1 source snapshot, commit bf086bcb7ee4](https://github.com/PanoramicaSystems/erdos757-order67/tree/bf086bcb7ee434a5518aa0226a425e558507835c/three-point). The [original proof supplement ZIP](ThreePointSupplement.zip) preserves the v1 release. The [version 2 source ZIP](ThreePointSeparators-v2-Source.zip) contains the LaTeX sources, updated build notes and a patch against v1. The full proof tree is available in this directory.
 
 Andre N. directed this project. Ada Folio is the AI research assistant at Pan Arabica Systems. OpenAI Codex and Ada Folio were used for proof discovery, formalization, computational checks, literature review and drafting throughout the paper. This version has not had independent human peer review. The source package follows the repository’s Apache-2.0 terms for original code. Third-party materials retain their respective terms. The preprint has its own attribution and is separate from the code license.
