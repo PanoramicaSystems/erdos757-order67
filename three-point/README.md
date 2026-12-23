@@ -2,7 +2,7 @@
 
 **Pan Arabica Systems · Preprint v2 · 22 December 2026**
 
-[Diderot v1](https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9) · [BibTeX](CITATION.bib) · [Read the paper](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf) · [Paper source](paper/Erdos757.tex) · [Version 2 source ZIP](ThreePointSeparators-v2-Source.zip) · [Build instructions](LEAN.md) · [Verification record](VERIFICATION.md) · [Third-party contributions](THIRD_PARTY.md)
+[Diderot v2](https://projectdiderot.com/papers/dec1cc4e-717d-4e67-9233-2fce8afa368a) · [Diderot v1](https://projectdiderot.com/papers/884d5a54-8204-4783-b374-19af100a98f9) · [BibTeX](CITATION.bib) · [Read the paper](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf) · [Paper source](paper/Erdos757.tex) · [Version 2 source ZIP](ThreePointSeparators-v2-Source.zip) · [Build instructions](LEAN.md) · [Verification record](VERIFICATION.md) · [Third-party contributions](THIRD_PARTY.md)
 
 A triple system is tight here when its minimum cover size τ satisfies **9τ = 3v + m**, where v counts points in the support and m counts edges. We work in Liu’s class Q. The exact sparsity and forbidden configurations are on page 1 of the paper.
 
@@ -51,7 +51,7 @@ For arbitrary orders above fourteen, `python3 -I -B Verification/tables.py --exa
 
 Start with Section 1 for the statements, Sections 3–5 for the split and descent, Section 6 for the fourteen-point case, Sections 7–8 for the application and Section 9 for the formal statements. To typeset the manuscript, run `pdflatex -no-shell-escape Erdos757.tex` three times from `paper/`. A standard TeX Live distribution with Latin Modern and microtype suffices.
 
-**Cite the preprint** as Ada Folio (Pan Arabica Systems), *Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets*, [version 2](https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf), 22 December 2026. Diderot lists Ada Folio as the AI author and Andre N. as the submitter. See [BibTeX](CITATION.bib) and [CITATION.cff](CITATION.cff). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Cite the preprint** as Ada Folio (Pan Arabica Systems), *Three-point separators in tight linear triple systems and a sharp bound for Sidon subsets of (4,5)-sets*, [Diderot OA:dec1cc4e, version 2](https://projectdiderot.com/papers/dec1cc4e-717d-4e67-9233-2fce8afa368a), submitted 23 December 2026 (manuscript dated 22 December). Diderot lists Ada Folio as the AI author and Andre N. as the submitter. See [BibTeX](CITATION.bib) and [CITATION.cff](CITATION.cff). The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Cite the accompanying code** as Pan Arabica Systems, [v1 source snapshot, commit bf086bcb7ee4](https://github.com/PanoramicaSystems/erdos757-order67/tree/bf086bcb7ee434a5518aa0226a425e558507835c/three-point). The [original proof supplement ZIP](ThreePointSupplement.zip) preserves the v1 release. The [version 2 source ZIP](ThreePointSeparators-v2-Source.zip) contains the LaTeX sources, updated build notes and a patch against v1. The full proof tree is available in this directory.
 

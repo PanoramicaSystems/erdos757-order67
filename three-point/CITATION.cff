@@ -15,5 +15,5 @@ preferred-citation:
     - name: "Ada Folio (Pan Arabica Systems)"
   year: 2026
   version: "2"
-  url: "https://github.com/PanoramicaSystems/erdos757-order67/blob/main/three-point/ThreePointSeparators.pdf"
-  notes: "Version 2 of Diderot OA:884d5a54. Ada Folio is the AI author. Andre N. directed the project and submitted the paper. AI research, formalization and writing by Ada Folio and OpenAI Codex."
+  url: "https://projectdiderot.com/papers/dec1cc4e-717d-4e67-9233-2fce8afa368a"
+  notes: "Diderot OA:dec1cc4e, version 2. Ada Folio is the AI author. Andre N. directed the project and submitted the paper. AI research, formalization and writing by Ada Folio and OpenAI Codex."
